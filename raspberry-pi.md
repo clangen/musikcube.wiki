@@ -68,7 +68,8 @@ note that the above will start musikbox in a screen session as the `pi` user. th
 
 musikcube supports color palettes > 8 colors. if you want more than 8 colors when running musikcube in screen during startup, do the following:
 
-- `echo "term screen-256color" > ~/.screenrc`
+- `vim ~/.screenrc`
+- add this line: `term screen-256color`
 
 note you'll need to reboot/restart musikbox for this to take effect.
 

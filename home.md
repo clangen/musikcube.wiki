@@ -1,0 +1,1 @@
+[raspberry pi setup here](https://github.com/clangen/musikcube/wiki/raspberry-pi)

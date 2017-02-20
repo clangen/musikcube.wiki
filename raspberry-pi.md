@@ -68,12 +68,21 @@ note that the above will start musikbox in a screen session as the `pi` user. th
 you probably shouldn't do any of this unless you are having problems!
 
 ## integrated sound card setup
-you should be using an [iqaudio pi-dac+](http://iqaudio.co.uk/audio/8-pi-dac-0712411999643.html)... or even a [behringer  uca222](https://www.amazon.com/dp/B0023BYDHK) sound card! the built-in card is pretty bad -- it's very tinny and noisy. however, if you must use the built in card and things aren't working, you probably need to switch to the analog output:
+you should be using an [iqaudio pi-dac+](http://iqaudio.co.uk/audio/8-pi-dac-0712411999643.html), or even a [behringer  uca222](https://www.amazon.com/dp/B0023BYDHK) sound card! the built-in card is pretty bad -- it's very tinny and noisy. it also has a tendency to get sick and not work properly. 
+
+however, if you must use the built in card and things aren't working, you probably need to switch to the analog output:
 
 - `sudo raspi-config`
 - `advanced options`
 - `audio`
 - `force 3.5mm ('headphone') jack`
+
+## disabling the integrated card
+so you have a third party sound card? good for you! the easiest way to get musikbox to play through that device is to simply disable the integrated one.
+
+- `sudo vim /boot/config.txt`
+- change `dtparam=audio=on` to `#dtparam=audio=on`
+- `sudo reboot`
 
 ## disable wifi power saving
 

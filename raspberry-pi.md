@@ -58,6 +58,7 @@ with musikbox running you can configure paths on your system you want to be auto
 ## run musikbox on startup
 it's useful to have musikbox start whenever the pi boots so it's always running.
 
+- `sudo apt-get install screen`
 - `sudo vim /etc/rc.local`
 - add the following line: `su - pi -c "screen -dmS musikbox musikbox"`
     

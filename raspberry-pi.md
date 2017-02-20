@@ -64,6 +64,14 @@ it's useful to have musikbox start whenever the pi boots so it's always running.
     
 note that the above will start musikbox in a screen session as the `pi` user. that means you can always shell in and do a `screen -r musikbox` to reattach to it to control playback from a computer.
 
+## enable 256 color mode for screen
+
+musikcube supports color palettes > 8 colors. if you want more than 8 colors when running musikcube in screen during startup, do the following:
+
+- `echo "term screen-256color" > ~/.screenrc`
+
+note you'll need to reboot/restart musikbox for this to take effect.
+
 # troubleshooting / optional configuration
 
 you probably shouldn't do any of this unless you are having problems!

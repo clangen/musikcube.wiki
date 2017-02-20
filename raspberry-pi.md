@@ -43,6 +43,8 @@ you can configure the operating system automatically mount USB disk drives to a 
 
 - `sudo apt-get install usbmount`
 
+**important note**: `usbmount` is unable to mount userspace filesystems like `exfat`. if you want to use `usbmount`, ensure your drive is formatted as `vfat (fat32)`, `ext2/3/4`, or other type of another natively supported filesystem.
+
 # using musikbox
 
 ## install musikbox binaries

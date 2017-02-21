@@ -105,7 +105,7 @@ so you already have a third party sound card? good for you! the easiest way to g
 
 ## disable wifi power saving
 
-i had an older raspberry pi that seemed to put the wifi card into powersave mode very frequently, making connecting to the device annoying. if you have this problem you can try to disable power saving mode by adding `wireless-poweroff` to each wifi adapter's configuration.
+i had an older raspberry pi that seemed to put the wifi card into powersave mode very frequently, making connecting to the device annoying. if you have this problem you can try to disable power saving mode by adding `wireless-power off` to each wifi adapter's configuration.
 
 - `sudo vi /etc/network/interfaces`
   ```

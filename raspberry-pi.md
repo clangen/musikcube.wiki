@@ -83,6 +83,11 @@ note you'll need to reboot/restart musikbox for this to take effect.
 
 you probably shouldn't do any of this unless you are having problems!
 
+## crossfade and volume-related issues
+musikbox uses the `PulseAudio` output device by default. some sound cards don't seem to play nice with PulseAudio, especially with crossfading enabled. if you are having problems with crossfading or volume, try changing to the lower-level `AlsaOut` driver.
+
+you can do this by pressing `ESC`, followed by `s` then pressing `TAB` until you get to `output device`. press `enter` and select `AlsaOut`. 
+
 ## integrated sound card setup
 the built-in card is pretty bad -- it produces a lot of noise and sounds very thin and tinny. if possible, try to invest a few dollars and get a third party DAC. however, if you must use the built-in card and things aren't working, you probably need to switch to the analog output:
 

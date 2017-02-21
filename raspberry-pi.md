@@ -2,6 +2,8 @@
 
 musikbox runs great on a raspberry pi when properly configured. it can be plugged directly into your home stereo system and controlled remotely, both via ssh and a companion android app called `musikdroid`.
 
+you can download both the raspberry pi build of `musikbox`, and the `musikdroid` android app from the [releases page](https://github.com/clangen/musikcube/releases).
+
 it's highly recommend to invest in a third party sound card. the built-in one sounds terrible and has tendency to get sick and stop working properly. i personally recommend the [iqaudio pi-dac+](http://iqaudio.co.uk/audio/8-pi-dac-0712411999643.html). it sounds great. the [behringer uca222](https://www.amazon.com/dp/B0023BYDHK) is a cheaper, bulkier alternative. if you're on a super tight budget, a [sabrent au-emcb](https://www.amazon.com/dp/B00XM883BK) will get the job done. 
 
 # operating system setup

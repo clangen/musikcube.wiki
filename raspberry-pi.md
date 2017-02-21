@@ -66,18 +66,22 @@ with musikbox running you can configure paths on your system you want to be auto
 ## run musikbox on startup
 it's useful to have musikbox start whenever the pi boots so it's always running.
 
-- `sudo apt-get install screen`
+- `sudo apt-get install tmux`
 - `sudo vim /etc/rc.local`
-- add the following line: `su - pi -c "screen -dmS musikbox musikbox"`
+- add the following line: `su - pi -c "tmux new -s musikbox -d musikbox"`
     
-note that the above will start musikbox in a screen session as the `pi` user. that means you can always shell in and do a `screen -r musikbox` to reattach to it to control playback from a computer.
+note that the above will start musikbox in a detached tmux session as the `pi` user. that means you can always shell in and do a `tmux attach -t musikbox` to reattach to it to control playback from a computer.
 
-## enable 256 color mode for screen
+## enable 256 color mode for tmux and minimize input delay.
 
-musikcube supports color palettes > 8 colors. if you want more than 8 colors when running musikcube in screen during startup, do the following:
+musikcube supports color palettes > 8 colors, and makes use of the `ESC` key for navigation. it's suggested to modify your `~/.tmux.conf` as follows:
 
-- `vim ~/.screenrc`
-- add this line: `term screen-256color`
+- `vim ~/.tmux.conf`
+- add these lines
+  ```
+  set -g default-terminal "screen-256color"
+  set -s escape-time 0
+  ```
 
 note you'll need to reboot/restart musikbox for this to take effect.
 

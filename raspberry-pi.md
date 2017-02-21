@@ -77,11 +77,9 @@ note that the above will start musikbox in a detached tmux session as the `pi` u
 musikcube supports color palettes > 8 colors, and makes use of the `ESC` key for navigation. it's suggested to modify your `~/.tmux.conf` as follows:
 
 - `vim ~/.tmux.conf`
-- add these lines
-  ```
-  set -g default-terminal "screen-256color"
-  set -s escape-time 0
-  ```
+- add these lines:
+  - `set -g default-terminal "screen-256color"`
+  - `set -s escape-time 0`
 
 note you'll need to reboot/restart musikbox for this to take effect.
 

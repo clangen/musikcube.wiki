@@ -1,4 +1,8 @@
+# intro
+
 musikbox runs great on a raspberry pi when properly configured. it can be plugged directly into your home stereo system and controlled remotely, both via ssh and a companion android app called `musikdroid`.
+
+it's highly recommend to invest in a third party sound card. the built-in one sounds terrible and has tendency to get sick and stop working properly. i personally recommend the [iqaudio pi-dac+](http://iqaudio.co.uk/audio/8-pi-dac-0712411999643.html). it sounds great. the [behringer uca222](https://www.amazon.com/dp/B0023BYDHK) is a cheaper, bulkier alternative. if you're on a super tight budget, the [sabrent au-emcb](https://www.amazon.com/dp/B00XM883BK) will get the job done. 
 
 # operating system setup
 musikbox on a raspberry pi requires [raspbian jessie](https://www.raspberrypi.org/downloads/raspbian/).
@@ -80,9 +84,7 @@ note you'll need to reboot/restart musikbox for this to take effect.
 you probably shouldn't do any of this unless you are having problems!
 
 ## integrated sound card setup
-you should be using an [iqaudio pi-dac+](http://iqaudio.co.uk/audio/8-pi-dac-0712411999643.html), or even a [behringer  uca222](https://www.amazon.com/dp/B0023BYDHK) sound card! the built-in card is pretty bad -- it's very tinny and noisy. it also has a tendency to get sick and not work properly. 
-
-however, if you must use the built in card and things aren't working, you probably need to switch to the analog output:
+the built-in card is pretty bad -- it produces a lot of noise and sounds very thin and tinny. if possible, try to invest a few dollars and get a third party DAC. however, if you must use the built-in card and things aren't working, you probably need to switch to the analog output:
 
 - `sudo raspi-config`
 - `advanced options`
@@ -90,7 +92,7 @@ however, if you must use the built in card and things aren't working, you probab
 - `force 3.5mm ('headphone') jack`
 
 ## disabling the integrated card
-so you have a third party sound card? good for you! the easiest way to get musikbox to play through that device is to simply disable the integrated one.
+so you already have a third party sound card? good for you! the easiest way to get musikbox to play through that device is to simply disable the integrated one.
 
 - `sudo vim /boot/config.txt`
 - change `dtparam=audio=on` to `#dtparam=audio=on`

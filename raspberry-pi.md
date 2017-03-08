@@ -92,6 +92,8 @@ musikbox uses the `PulseAudio` output device by default. some sound cards don't 
 
 you can do this in musikbox by pressing `ESC`, followed by `s`  to enter settings, then pressing `TAB` until you get to `output device`. press `enter` and select `AlsaOut`. 
 
+also, on a fresh install of raspbian `stretch` (not `jessie`) i had issues with pulse audio not working properly out of the box. i did an `apt-get install alsamixer` and noticed the volume and balance for the audio device was wonky. after adjusting it things were fine from there on out.
+
 ## integrated sound card setup
 the built-in card is pretty bad -- it produces a lot of noise and sounds very thin and tinny. if possible, try to invest a few dollars and get a third party DAC. however, if you must use the built-in card and things aren't working, you probably need to switch to the analog output:
 

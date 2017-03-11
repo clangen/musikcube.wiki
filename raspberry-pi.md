@@ -14,14 +14,14 @@ if you already have a functioning system you can skip ahead to the installation 
 ## reconfigure your keyboard
 by default the raspberry pi comes configured with a GB keyboard layout. depending on where you live, this can cause problems. the first order of business is to reconfigure your keyboard.
 
-- `sudo vi /etc/default/keyboard`
+- `sudo vim /etc/default/keyboard`
 - set: `XKBLAYOUT="us"` (or other country code, as appropriate)
 - `sudo reboot`
 
 ## setup wifi
 let's get wifi up and running by connecting to the access point.
 
-- `sudo vi /etc/wpa_supplicant/wpa_supplicant.conf`
+- `sudo vim /etc/wpa_supplicant/wpa_supplicant.conf`
 
   adjust your `country` as necessary, then add access point info to the bottom of the file. the entire file should look something like this:
 
@@ -88,9 +88,14 @@ note you'll need to reboot/restart musikbox for this to take effect.
 you probably shouldn't do any of this unless you are having problems!
 
 ## crossfade and volume-related issues
-musikbox uses the `PulseAudio` output device by default. some sound cards don't seem to play nice with PulseAudio, especially with crossfading enabled. if you are having problems with crossfading or volume, try changing to the lower-level `AlsaOut` driver.
+musikbox uses the `PulseAudio` output device by default. some sound cards don't seem to play nice with PulseAudio, especially with crossfading enabled. if you are having problems with crossfading or volume, try the following:
 
-you can do this in musikbox by pressing `ESC`, followed by `s`  to enter settings, then pressing `TAB` until you get to `output device`. press `enter` and select `AlsaOut`. 
+1. close musikbox
+2. `vim ~/.musikcube/plugin_pulseaudioioutput.json`
+3. change `force_linear_volume` to `true`
+4. restart musikbox
+
+if this does not solve your issue, try changing your output device to the lower-level `AlsaOut` driver. you can do this in musikbox by pressing `ESC`, followed by `s`  to enter settings, then pressing `TAB` until you get to `output device`. press `enter` and select `AlsaOut`. 
 
 also, on a fresh install of raspbian `stretch` (not `jessie`) i had issues with pulse audio not working properly out of the box. i did an `apt-get install alsamixer` and noticed the volume and balance for the audio device was wonky. after adjusting it things were fine from there on out.
 
@@ -113,7 +118,7 @@ so you already have a third party sound card? good for you! the easiest way to g
 
 i had an older raspberry pi that seemed to put the wifi card into powersave mode very frequently, making connecting to the device annoying. if you have this problem you can try to disable power saving mode by adding `wireless-power off` to each wifi adapter's configuration.
 
-- `sudo vi /etc/network/interfaces`
+- `sudo vim /etc/network/interfaces`
   ```
   ...
   allow-hotplug wlan0
@@ -136,7 +141,7 @@ first, create a script to test the connection and bring the interface down, then
 
 - `sudo touch /usr/local/bin/wifi_rebooter.sh`
 - `sudo chmod +x /usr/local/bin/wifirebooter.sh`
-- `sudo vi /usr/local/bin/wifi_rebooter.sh`
+- `sudo vim /usr/local/bin/wifi_rebooter.sh`
     ```
     #!/bin/bash
     # http://alexba.in/blog/2015/01/14/automatically-reconnecting-wifi-on-a-raspberrypi/
@@ -158,7 +163,7 @@ first, create a script to test the connection and bring the interface down, then
 
 second, add a cron job to run every minute (or whatever) that invokes the script from above:
 
-- `sudo vi /etc/crontab`
+- `sudo vim /etc/crontab`
     ```
     */1 * * * *     root    /usr/local/bin/wifi_rebooter.sh
     ```

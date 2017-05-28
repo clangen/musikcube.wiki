@@ -82,27 +82,118 @@ if the auth header is not present, or the username or password are incorrect, th
 ## broadcasts (server to client)
 
 ### play_queue_changed
+broadcasted whenever the play queue has changed (new list enqueued, rearranged, etc)
+
+```
+{
+    "name": "play_queue_changed",
+    "type": "broadcast",
+    "id": "[unique_id]",
+    "options": { }
+}
+```
+
 ### playback_overview_changed
+sent from the server to the client whenever the playback state changes.
+
+```
+{
+    "name": "get_playback_overview",
+    "type": "broadcast",
+    "id": "[unique_id]",
+    "options": { 
+        "state": "[stopped | playing | paused]",
+        "repeat_mode": "[none | track | list]",
+        "volume": [0.0 - 1.0],
+        "shuffled": [true | false],
+        "muted": [true | false],
+        "play_queue_count": 10, /* total */
+        "play_queue_position": 2, /* current */
+        "playing_duration": 300.0, /* seconds */
+        "playing_current_time": 10.0, /* seconds */
+        "playing_track": {
+            /* track resource */
+        }        
+    }
+}
+```
 
 ## broadcasts (client to server)
-none
+none!
 
 ## requests (server to client)
-none
+none!
 
 ## requests (client to server)
-### get_environment
+
+**note**: many responses are a `generic success/failure`, which have following format:
+
+```
+{
+   "name": "[name_from_request]",
+     "type: "response",
+    "id": "[id_from_request]",
+    "options" {
+        "success": [true | false]
+    }
+}
+```
+
 ### get_playback_overview
-### pause_or_resume
-### stop
-### previous
-### next
-### set_volume
+returns a playback overview, suitable for updating transport controls on the client to match server playback state:
+
+**request**:
+```
+{
+    "name": "get_playback_overview",
+    "type": "request",
+    "id": "[unique_id]",
+    "options": { }
+}
+```
+
+**response**:
+```
+{
+    "name": "get_playback_overview",
+    "type": "response",
+    "id": "[request_id]",
+    "options": { 
+        "state": "[stopped | playing | paused]",
+        "repeat_mode": "[none | track | list]",
+        "volume": [0.0 - 1.0],
+        "shuffled": [true | false],
+        "muted": [true | false],
+        "play_queue_count": 10, /* total */
+        "play_queue_position": 2, /* current */
+        "playing_duration": 300.0, /* seconds */
+        "playing_current_time": 10.0, /* seconds */
+        "playing_track": {
+            /* track resource */
+        }        
+    }
+}
+```
+
+### general playback control
+remote controlling playback is easy. most messages follow the same basic request/response format, so they have been consolidated into this section.
+
+**request**:
+```
+{
+    "name": "[pause_or_resume | stop | previous | next | set_volume | toggle_shuffle | toggle_repeat | toggle_mute]",
+    "type": "request",
+    "id": "[unique_id]",
+    "options": { }
+}
+```
+
+**response**: generic success/failure response.
+
+**important**: all of these messages will implicitly trigger a `playback_overview_changed` broadcast from the server to the client immediately after internal state has been processed and updated.
+
 ### seek_to
 ### seek_relative
-### toggle_shuffle
-### toggle_repeat
-### toggle_mute
 ### play_at_index
 ### play_all_tracks
 ### play_tracks

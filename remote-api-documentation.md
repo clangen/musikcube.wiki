@@ -12,23 +12,23 @@ the purpose of this api is to be something small and maintainable that serves th
 
 # api stability
 
-the current api is new and subject to change over time. in other words, *here be dragons*.
+the current api is new and subject to change over time. *here be dragons*.
 
 # examples
 
-`musikdroid` is an android app that implements most of the functionality described in this document. [the implementation can be found here](https://github.com/clangen/musikcube/tree/master/src/musikdroid).
+`musikdroid` is an android app that implements most of the functionality described in this document. [the code can be found here](https://github.com/clangen/musikcube/tree/master/src/musikdroid).
 
 # security
 
-before going any further it's necessary to address security. **it's important to understand that, out of the box, the remote api should not be considered safe for use outside of a local area network**. the websockets service only supports a simple password challenge, and the audio http server only supports `Basic` authorization. additionally, these two services do not use ssl or tls. 
+**it's important to understand that, out of the box, the remote api should not be considered safe for use outside of a local area network**. the websockets service only supports a simple password challenge, and the audio http server only supports `Basic` authorization. additionally, these two services do not use ssl or tls. 
 
-also, the server password is currently stored **in plain text** in a settings file on the local machine.
+the server also stores the password **in plain text** in a settings file on the local machine.
 
-this can be addressed, somewhat, by using a reverse proxy to provide ssl termination. details for doing this can be found at [ssl-server-setup](https://github.com/clangen/musikcube/wiki/ssl-server-setup). while this certainly improves things, you exercise caution if expose your setup over the internet. 
+this can be addressed, somewhat, by using a reverse proxy to provide ssl termination. details in the [ssl-server-setup section](https://github.com/clangen/musikcube/wiki/ssl-server-setup). while this improves things, you should exercise caution if exposing it over the internet. 
 
 # websocket message format
 
-messages sent between the websocket client and server are simple `json` blobs with the following format:
+messages sent between the websocket client and server are simple `json` structs with the following format:
 
 ```
 { 

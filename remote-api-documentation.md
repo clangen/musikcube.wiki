@@ -14,7 +14,7 @@ it's supposed to be something that's easy to tinker with, and can be used to bui
 
 # api stability
 
-the current api is new and subject to change over time. *here be dragons*.
+the api is new and subject to change over time. *here be dragons*.
 
 # examples
 

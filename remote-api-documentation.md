@@ -79,4 +79,38 @@ if the auth header is not present, or the username or password are incorrect, th
 
 # websocket messages
 
+## broadcasts (server to client)
+
+### play_queue_changed
+### playback_overview_changed
+
+## broadcasts (client to server)
+none
+
+## requests (server to client)
+none
+
+## requests (client to server)
+### get_environment
+### get_playback_overview
+### pause_or_resume
+### stop
+### previous
+### next
+### set_volume
+### seek_to
+### seek_relative
+### toggle_shuffle
+### toggle_repeat
+### toggle_mute
+### play_at_index
+### play_all_tracks
+### play_tracks
+### play_tracks_by_category
+### query_category
+### query_tracks
+### query_albums
+### query_tracks_by_category
+### query_play_queue_tracks
+
 # http urls

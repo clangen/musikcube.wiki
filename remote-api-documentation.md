@@ -6,6 +6,10 @@ while `musikbox` is a rather complete frontend for `musikcube`, it only appeals 
 
 the `musikcube` backend library is written in `c++`, making it somewhat difficult to integrate with other programming languages and environments. it does, however, have an extensible plugin architecture. this plugin architecture was utilized to expose a language-agnostic, platform-agnostic, "connected" api layer that uses websockets for real time, bidirectional client/server communication, and http for streaming audio data. 
 
+# api stability
+
+the current api is new and subject to change over time. in other words, *here be dragons*.
+
 # on security
 
 before going any further it's necessary to address security. **it's important to understand that, out of the box, the remote api should not be considered safe for use outside of a local area network**. the websockets service only supports a simple password challenge, and the audio http server only supports `Basic` authorization. additionally, these two services do not use ssl or tls. 

@@ -1,14 +1,12 @@
-THIS DOCUMENT IS A WORK IN PROGRESS AND IS INCOMPLETE
-
 # intro
 
-while `musikbox` is a rather complete frontend for `musikcube`, it only appeals to a very niche audience. most users prefer point and click, drag and drop user interfaces on the desktop. additionally, in recent years, there has been a significant paradigm shift from thick desktop clients to thin web clients and native mobile apps. 
+while `musikbox` is a rather complete frontend for `musikcube`, it only appeals to a very niche audience. while on the desktop, most users prefer point-and-click, drag-and-drop user interfaces. additionally, in recent years, there has been a significant paradigm shift from thick desktop clients to thin web clients and native mobile apps. 
 
-the `musikcube` backend library is written in `c++`, making it somewhat difficult to integrate with other programming languages and environments. it does, however, have an extensible plugin architecture. this plugin architecture was utilized to expose a language-agnostic, platform-agnostic, "connected" api layer that uses websockets for real time, bidirectional client/server communication, and http for streaming audio data. 
+the `musikcube` backend library is written in `c++`, making it somewhat difficult to integrate with other programming languages and frameworks. it does, however, have an extensible plugin architecture. this plugin architecture was utilized to expose a small language-agnostic, platform-agnostic, "connected" api layer that uses websockets for realtime, bidirectional client/server communication, and http for streaming audio data. 
 
 # goal
 
-the purpose of this api is to be something small and maintainable that serves the 95% use case. it's not meant to be an end-all-be-all solution that exposes every single bit of functionality that `musikcube` provides. 
+the purpose of this api is to be something small and maintainable that serves the 95% use case. it's not meant to be an end-all-be-all solution that exposes every single bit of functionality `musikcube` provides. 
 
 it's supposed to be something that's easy to tinker with, and can be used to build and prototype custom music players easily and quickly. 
 
@@ -22,11 +20,11 @@ the api is new and subject to change over time. *here be dragons*.
 
 # security
 
-**it's important to understand that, out of the box, the remote api should not be considered safe for use outside of a local area network**. the websockets service only supports a simple password challenge, and the audio http server only handles `Basic` authorization. it does not provide ssl or tls. 
+**it's important to understand that, out of the box, the remote api should NOT be considered safe for use outside of a local network**. the websockets service only supports a simple password challenge, and the audio http server just handles `Basic` authorization. it does not provide ssl or tls. 
 
 the server also stores the password **in plain text** in a settings file on the local machine.
 
-you can fix some of this using a reverse proxy to provide ssl termination. details in the [ssl-server-setup section](https://github.com/clangen/musikcube/wiki/ssl-server-setup). while this improves things, you should exercise caution if exposing it over the internet. 
+you can fix some of this using a reverse proxy to provide ssl termination. details in the [ssl-server-setup section](https://github.com/clangen/musikcube/wiki/ssl-server-setup). while this improves things, you should exercise caution exposing these services over the internet. 
 
 # websocket message format
 
@@ -49,7 +47,7 @@ the rest of the message structure should be straight forward.
 
 # authentication
 
-authenticating with the websocket and http servers are straight forward.
+authenticating with the websocket and http servers are straight forward, although relatively insecure.
 
 ## websocket authentication
 
@@ -64,7 +62,7 @@ immediately after connecting to the websocket server, the client must send an `a
 }
 ```
 
-upon successful authentication the server will send a response as follows:
+upon successful authentication the server will respond as follows:
 
 ```
 {
@@ -95,15 +93,15 @@ if the auth header is not present, or the username or password are incorrect, th
 
 ## query optimization
 
-it's not uncommon for users to have very large collections of music -- in some case, 100,000+ tracks. therefore, certain optimizations exist in a subset of queries that can be used to limit and page through the amount of data returned. queries that may return large amounts of data all follow a common pattern and accept the same optional inputs that should be used to optimize performance.
+it's not uncommon for users to have very large collections of music -- in some cases 100,000+ tracks. therefore, certain optimizations exist in a subset of queries that can be used to limit and page through the amount of data returned. queries that may return large amounts of data all follow a common pattern and accept the same optional inputs that should be used to optimize performance.
 
 the optimization is a two-step process, as follows:
 
-1. run the query first with `"count_only" : true` specified as an `option`. the backend will run the query, but only return the number of results (but not the results themselves). clients should use this information to estimate the dimensions of extremely large sets of data.
+1. run the query first with `"count_only" : true` specified as an `option`. the backend will run the query, but only return the number of results (but not the results themselves). clients should use this information to estimate the dimensions of their views.
 
 2. run the query again **without** `count_only`, and this time specify an `offset` and a `limit` to only retrieve metadata for the information currently in view -- plus maybe a couple pages before and after.
 
-3. as the user continues to scroll through the list, require subsequent sets of data using `offset` and `limit`.
+3. as the user continues to scroll through the list, request subsequent sets of data using `offset` and `limit`.
 
 ## resource types
 
@@ -231,18 +229,7 @@ returns a playback overview, suitable for updating transport controls on the cli
     "type": "response",
     "id": "<request_id>",
     "options": { 
-        "state": "<stopped | playing | paused>",
-        "repeat_mode": "<none | track | list>",
-        "volume": <0.0 to 1.0>,
-        "shuffled": <true | false>,
-        "muted": <true | false>,
-        "play_queue_count": 10, /* total */
-        "play_queue_position": 2, /* current */
-        "playing_duration": 300.0, /* seconds */
-        "playing_current_time": 10.0, /* seconds */
-        "playing_track": {
-            /* track resource */
-        }        
+        /* playback overview resource */       
     }
 }
 ```
@@ -265,7 +252,7 @@ remote controlling playback is easy. most messages follow the same basic request
 **important**: all of these messages will implicitly trigger a `playback_overview_changed` broadcast from the server to the client immediately after internal state has been processed and updated.
 
 ### set_volume (absolute)
-set the volume to an absolute value
+set the playback volume to the specified value
 
 **request**:
 ```

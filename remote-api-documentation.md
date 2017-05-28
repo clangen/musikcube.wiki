@@ -114,3 +114,20 @@ none
 ### query_play_queue_tracks
 
 # http urls
+
+## audio data
+
+if you're writing a streaming audio client (not just a playback remote), you can request audio data from the server. there are two ways to request audio data:
+
+1. **source audio data**: this will stream the file as-is from your library. that is, a flac file will be sent as flac, an mp3 file will be sent as mp3, ogg as ogg, etc. no transformation or downsampling will be performed. 
+2. **downsampled audio data**: source audio will be transcoded, on demand, to mp3 with the specified bitrate. 
+
+**important**: the first time an transcoded audio file is requested, it is downsampled in real-time, therefore cannot be seeked. that means that any requests with `Range` headers will be rejected with `http 416`. as soon as the initial transcode has completed, the result will be cached to disk, and subsequent requests can be seeked. 
+
+the format of the url is as follows:
+
+`http://host:port/audio/external_id/<external_id>?bitrate=xyz`
+
+**note1**: the value for the track's `external_id` can be obtained in the websocket metadata queries described above.
+
+**note2**: the transcoder will only run if the `bitrate` parameter is present and valid. otherwise, no downsampling will be performed, and the requested file will be returned without transformation. 

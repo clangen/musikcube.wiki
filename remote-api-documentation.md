@@ -8,7 +8,9 @@ the `musikcube` backend library is written in `c++`, making it somewhat difficul
 
 # goal
 
-the purpose of this api is to be something small and maintainable that serves the 95% use case. it's not meant to be an end-all-be-all solution that exposes every single bit of functionality that `musikcube` provides. it's supposed to be something that's easy to tinker with, and can be used to build and prototype custom music players easily and quickly. 
+the purpose of this api is to be something small and maintainable that serves the 95% use case. it's not meant to be an end-all-be-all solution that exposes every single bit of functionality that `musikcube` provides. 
+
+it's supposed to be something that's easy to tinker with, and can be used to build and prototype custom music players easily and quickly. 
 
 # api stability
 

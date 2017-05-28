@@ -14,6 +14,23 @@ this can be addressed, somewhat, by using a reverse proxy to provide ssl termina
 
 # websocket message format
 
+messages sent between the websocket client and server are simple `json` blobs with the following format:
+
+```
+{ 
+    "name": "[name_of_message]",
+    "id": "[unique_message_id]",
+    "type": "[request|response|broadcast]",
+    "options" {
+        /* map of arguments */
+    }
+}
+```
+
+note that there are three types of messages: `requests`, `responses` and `broadcasts`. if one end of the connection sends a `request`, the other side of the server must send a `response` with the originating message's request `id`. `broadcast` messages are fire-and-forget and should not be responded to.
+
+the rest of the message structure should be straight forward. 
+
 # authentication
 
 ## websocket authentication

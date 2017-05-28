@@ -75,7 +75,7 @@ for example, if the password is set to `mypassword`, `<credentials>` will be the
 
 `Authorization: Basic ZGVmYXVsdDpteXBhc3N3b3Jk`
 
-if the auth header is not present, or the username or password are incorrect, the server will respond with an http 401 (unauthorized). 
+if the auth header is not present, or the username or password are incorrect, the server will respond with an `http 401 (unauthorized)`. 
 
 # websocket messages
 

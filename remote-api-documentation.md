@@ -127,7 +127,7 @@ this section describes a few common resource types that are used across multiple
 {
     "state": "[stopped | playing | paused]",
     "repeat_mode": "[none | track | list]",
-    "volume": [0.0 - 1.0],
+    "volume": [0.0 to 1.0],
     "shuffled": [true | false],
     "muted": [true | false],
     "play_queue_count": 10, /* total */
@@ -211,7 +211,7 @@ returns a playback overview, suitable for updating transport controls on the cli
     "options": { 
         "state": "[stopped | playing | paused]",
         "repeat_mode": "[none | track | list]",
-        "volume": [0.0 - 1.0],
+        "volume": [0.0 to 1.0],
         "shuffled": [true | false],
         "muted": [true | false],
         "play_queue_count": 10, /* total */
@@ -231,7 +231,7 @@ remote controlling playback is easy. most messages follow the same basic request
 **request**:
 ```
 {
-    "name": "[pause_or_resume | stop | previous | next | set_volume | toggle_shuffle | toggle_repeat | toggle_mute]",
+    "name": "[pause_or_resume | stop | previous | next | toggle_shuffle | toggle_repeat | toggle_mute]",
     "type": "request",
     "id": "[unique_id]",
     "options": { }
@@ -241,6 +241,41 @@ remote controlling playback is easy. most messages follow the same basic request
 **response**: generic success/failure response.
 
 **important**: all of these messages will implicitly trigger a `playback_overview_changed` broadcast from the server to the client immediately after internal state has been processed and updated.
+
+### set_volume (absolute)
+set the volume to an absolute value
+
+**request**:
+```
+{
+    "name": "set_volume",
+    "type": "request",
+    "id": "[unique_id]",
+    "options": { 
+        "volume": [0.0 to 1.0]
+    }
+}
+```
+
+**response**: generic success/failure response.
+
+### set_volume (relative)
+set the volume relative to the current volume
+
+```
+{
+    "name": "set_volume",
+    "type": "request",
+    "id": "[unique_id]",
+    "options": { 
+        "relative":"[up | down | -1.0 to 1.0]"
+    }
+}
+```
+
+if `relative` is `up`, it will increase the volume by one unit (matching whatever the server does by default). if set to `down` it will decrease by one unit. if a floating point number is specified it will be treated as a delta and applied to the current volume. negative deltas are allowed.
+
+**response**: generic success/failure response.
 
 ### seek_to
 seek to an absolute position in the current track

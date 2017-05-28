@@ -219,6 +219,8 @@ the format of the url is as follows:
 
 `http://host:port/audio/external_id/<external_id>?bitrate=xyz`
 
-**note1**: the value for the track's `external_id` can be obtained in the websocket metadata queries described above.
+**note 1**: the value for the track's `external_id` can be obtained in the websocket metadata queries described above.
 
-**note2**: the transcoder will only run if the `bitrate` parameter is present and valid. otherwise, no downsampling will be performed, and the requested file will be returned without transformation. 
+**note 2**: the transcoder will only run if the `bitrate` parameter is present and valid. otherwise, no downsampling will be performed, and the requested file will be returned without transformation. 
+
+**note 3**: make sure you url encode the `<external_id>` in the path! library plugins can format external ids however they wish, and may include characters that need to be encoded! 

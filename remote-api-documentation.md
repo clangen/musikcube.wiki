@@ -27,7 +27,7 @@ messages sent between the websocket client and server are simple `json` blobs wi
 }
 ```
 
-note that there are three types of messages: `requests`, `responses` and `broadcasts`. if one end of the connection sends a `request`, the other side of the server must send a `response` with the originating message's request `id`. `broadcast` messages are fire-and-forget and should not be responded to.
+note that there are three types of messages: `requests`, `responses` and `broadcasts`. if one end of the connection sends a `request`, the other side of the server must send a `response` with the originating message's request `name` and `id`. `broadcast` messages are fire-and-forget and should not be responded to.
 
 the rest of the message structure should be straight forward. 
 

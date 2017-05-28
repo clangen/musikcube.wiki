@@ -24,9 +24,9 @@ messages sent between the websocket client and server are simple `json` blobs wi
 
 ```
 { 
-    "name": "[name_of_message]",
-    "id": "[unique_message_id]",
-    "type": "[request|response|broadcast]",
+    "name": "<name_of_message>",
+    "id": "<unique_message_id>",
+    "type": "<request | response | broadcast>",
     "options" {
         /* map of arguments */
     }
@@ -49,7 +49,7 @@ immediately after connecting to the websocket server, the client must send an `a
 {
     "name": "authenticate",
     "type": "request",
-    "id": "[generated_id]",
+    "id": "<unique_id>",
     "options": { }
 }
 ```
@@ -60,7 +60,7 @@ upon successful authentication the server will send a response as follows:
 {
     "name": "authenticate",
     "type": "response",
-    "id": "[original_request_id]",
+    "id": "<original_request_id>",
     "options": {
         "authenticated": true
     }
@@ -90,46 +90,46 @@ this section describes a few common resource types that are used across multiple
 ### track
 ```
 {
-    "id": [int64],
-    "external_id": "[external id]",
-    "title": "[title]",
-    "album": "[album name]",
-    "album_id": [int64],
-    "album_artist": "[album artist name]",
-    "album_artist_id": [int64],
-    "artist": "[artist name]",
-    "artist_id": [int64],
-    "genre": "[genre name]",
-    "genre_id": [int64]
+    "id": <int64>,
+    "external_id": "<external id>",
+    "title": "<title>",
+    "album": "<album name>",
+    "album_id": <int64>,
+    "album_artist": "<album artist name>",
+    "album_artist_id": <int64>,
+    "artist": "<artist name>",
+    "artist_id": <int64>,
+    "genre": "<genre name>",
+    "genre_id": <int64>
 }
 ```
 
 ### album
 ```
 {
-    "id": [int64],
-    "title": "[album title]",
-    "album_artist": "[album artist name]",
-    "album_artist_id": [int64]
+    "id": <int64>,
+    "title": "<album title>",
+    "album_artist": "<album artist name>",
+    "album_artist_id": <int64>
 }
 ```
 
 ### category value
 ```
 {
-    "id": [int64],
-    "value": "[category (artist/genre/etc) value]",
+    "id": <int64>,
+    "value": "<category (artist/genre/etc) value>",
 }
 ```
 
 ### playback overview
 ```
 {
-    "state": "[stopped | playing | paused]",
-    "repeat_mode": "[none | track | list]",
-    "volume": [0.0 to 1.0],
-    "shuffled": [true | false],
-    "muted": [true | false],
+    "state": "<stopped | playing | paused>",
+    "repeat_mode": "<none | track | list>",
+    "volume": <0.0 to 1.0>,
+    "shuffled": <true | false>,
+    "muted": <true | false>,
     "play_queue_count": 10, /* total */
     "play_queue_position": 2, /* current */
     "playing_duration": 300.0, /* seconds */
@@ -149,7 +149,7 @@ broadcasted whenever the play queue has changed (new list enqueued, rearranged, 
 {
     "name": "play_queue_changed",
     "type": "broadcast",
-    "id": "[unique_id]",
+    "id": "<unique_id>",
     "options": { }
 }
 ```
@@ -161,7 +161,7 @@ sent from the server to the client whenever the playback state changes.
 {
     "name": "get_playback_overview",
     "type": "broadcast",
-    "id": "[unique_id]",
+    "id": "<unique_id>",
     "options": { 
         /* playback overview resource */     
     }
@@ -180,11 +180,11 @@ none!
 
 ```
 {
-   "name": "[name_from_request]",
+   "name": "<name_from_request>",
      "type: "response",
-    "id": "[id_from_request]",
+    "id": "<id_from_request>",
     "options" {
-        "success": [true | false]
+        "success": <true | false>
     }
 }
 ```
@@ -197,7 +197,7 @@ returns a playback overview, suitable for updating transport controls on the cli
 {
     "name": "get_playback_overview",
     "type": "request",
-    "id": "[unique_id]",
+    "id": "<unique_id>",
     "options": { }
 }
 ```
@@ -207,13 +207,13 @@ returns a playback overview, suitable for updating transport controls on the cli
 {
     "name": "get_playback_overview",
     "type": "response",
-    "id": "[request_id]",
+    "id": "<request_id>",
     "options": { 
-        "state": "[stopped | playing | paused]",
-        "repeat_mode": "[none | track | list]",
-        "volume": [0.0 to 1.0],
-        "shuffled": [true | false],
-        "muted": [true | false],
+        "state": "<stopped | playing | paused>",
+        "repeat_mode": "<none | track | list>",
+        "volume": <0.0 to 1.0>,
+        "shuffled": <true | false>,
+        "muted": <true | false>,
         "play_queue_count": 10, /* total */
         "play_queue_position": 2, /* current */
         "playing_duration": 300.0, /* seconds */
@@ -231,9 +231,9 @@ remote controlling playback is easy. most messages follow the same basic request
 **request**:
 ```
 {
-    "name": "[pause_or_resume | stop | previous | next | toggle_shuffle | toggle_repeat | toggle_mute]",
+    "name": "<pause_or_resume | stop | previous | next | toggle_shuffle | toggle_repeat | toggle_mute>",
     "type": "request",
-    "id": "[unique_id]",
+    "id": "<unique_id>",
     "options": { }
 }
 ```
@@ -250,9 +250,9 @@ set the volume to an absolute value
 {
     "name": "set_volume",
     "type": "request",
-    "id": "[unique_id]",
+    "id": "<unique_id>",
     "options": { 
-        "volume": [0.0 to 1.0]
+        "volume": <0.0 to 1.0>
     }
 }
 ```
@@ -266,9 +266,9 @@ set the volume relative to the current volume
 {
     "name": "set_volume",
     "type": "request",
-    "id": "[unique_id]",
+    "id": "<unique_id>",
     "options": { 
-        "relative":"[up | down | -1.0 to 1.0]"
+        "relative":" <up | down | -1.0 to 1.0>"
     }
 }
 ```
@@ -285,7 +285,7 @@ seek to an absolute position in the current track
 {
     "name": "seek_to",
     "type": "request",
-    "id": "[unique_id]",
+    "id": "<unique_id>",
     "options": {
         "position": 10.0 /* in seconds */
     }
@@ -302,7 +302,7 @@ seek to a position relative to the current position (i.e. fast-forward or rewind
 {
     "name": "seek_relative",
     "type": "request",
-    "id": "[unique_id]",
+    "id": "<unique_id>",
     "options": {
         "position": 10.0 /* in seconds. can be negative for rewind */
     }
@@ -312,8 +312,55 @@ seek to a position relative to the current position (i.e. fast-forward or rewind
 **response**: generic success/failure response.
 
 ### play_at_index
+play the track at the specified index in the current play queue
+
+```
+{
+    "name": "play_at_index",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "index": <integer>
+    }
+}
+```
+
+**response**: generic success/failure response.
+
 ### play_all_tracks
+replace the current play queue with all tracks (filtered by optional keywords), and start play back at the specified index (defaults to the first track)
+
+```
+{
+    "name": "play_all_tracks",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "index": <integer>, /* optional */
+        "filter": "<filter>" /* optional */
+    }
+}
+```
+
+**response**: generic success/failure response.
+
 ### play_tracks
+replaces the current play queue with the specified array of tracks, and starts playback at the specified index (defaults to the first track)
+
+```
+{
+    "name": "play_tracks",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "ids": [ /* array of int64 ids */],
+        "index": <integer> /* optional */
+    }
+}
+```
+
+**response**: generic success/failure response.
+
 ### play_tracks_by_category
 ### query_category
 ### query_tracks

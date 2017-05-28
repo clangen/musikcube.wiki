@@ -320,7 +320,7 @@ play the track at the specified index in the current play queue
     "type": "request",
     "id": "<unique_id>",
     "options": {
-        "index": <integer>
+        "index": <int32>
     }
 }
 ```
@@ -336,7 +336,7 @@ replace the current play queue with all tracks (filtered by optional keywords), 
     "type": "request",
     "id": "<unique_id>",
     "options": {
-        "index": <integer>, /* optional */
+        "index": <int32>, /* optional */
         "filter": "<filter>" /* optional */
     }
 }
@@ -354,7 +354,7 @@ replaces the current play queue with the specified array of tracks, and starts p
     "id": "<unique_id>",
     "options": {
         "ids": [ /* array of int64 ids */],
-        "index": <integer> /* optional */
+        "index": <int32> /* optional */
     }
 }
 ```
@@ -362,6 +362,22 @@ replaces the current play queue with the specified array of tracks, and starts p
 **response**: generic success/failure response.
 
 ### play_tracks_by_category
+play all tracks for the specified category (e.g. all tracks by artist "foo" or all tracks with genre "bar")
+
+```
+{
+    "name": "play_tracks_by_category",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "category": "<album | artist | album_artist | genre | playlist>"
+        "id": <int64> /* id for the selected category */
+    }
+}
+```
+
+**response**: generic success/failure response.
+
 ### query_category
 ### query_tracks
 ### query_albums

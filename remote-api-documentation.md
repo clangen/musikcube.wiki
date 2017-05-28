@@ -392,8 +392,9 @@ play all tracks for the specified category (e.g. all tracks by artist "foo" or a
     "type": "request",
     "id": "<unique_id>",
     "options": {
-        "category": "<album | artist | album_artist | genre | playlist>"
-        "id": <int64> /* id for the selected category */
+        "category": "<album | artist | album_artist | genre | playlist>",
+        "id": <int64>, /* id for the selected category */
+        "filter": "<filter_string>" /* optional */
     }
 }
 ```
@@ -417,9 +418,91 @@ query all tracks, optionally filtered by a string with an offset and a limit.
 }
 ```
 
+**response** for `count_only` query:
+
+```
+{
+    "name": "query_tracks",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "data": [ ], /* empty array */
+        "count": <integer>
+    }
+}
+```
+
+**response** for `limit` and `offset` query:
+
+```
+{
+    "name": "query_tracks",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "count": <integer>,
+        "limit": <request_limit>,
+        "offset": <request_offset>,
+        "data": [
+            /* array of track resources */
+        ]
+    }
+}
+```
+
 **note**: see the `query optimization` section for more information.
 
 ### query_tracks_by_category
+
+query all tracks for the specified category (e.g. all tracks by artist "foo" or all tracks with genre "bar")
+
+{
+    "name": "query_tracks_by_category",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "category": "<album | artist | album_artist | genre | playlist>"
+        "id": <int64>, /* id for the selected category */
+        "filter": "<filter string>", /* optional */
+        "count_only": <true | false>, /* optional; default false */
+        "limit": <integer>, /* optional */
+        "offset": <integer> /* optional */
+    }
+}
+
+**response** for `count_only` query:
+
+```
+{
+    "name": "query_tracks_by_category",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "data": [ ], /* empty array */
+        "count": <integer>
+    }
+}
+```
+
+**response** for `limit` and `offset` query:
+
+```
+{
+    "name": "query_tracks_by_category",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "count": <integer>,
+        "limit": <request_limit>,
+        "offset": <request_offset>,
+        "data": [
+            /* array of track resources */
+        ]
+    }
+}
+```
+
+**note**: see the `query optimization` section for more information.
 
 ### query_category
 

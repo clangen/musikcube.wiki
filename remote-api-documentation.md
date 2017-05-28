@@ -69,13 +69,13 @@ if an incorrect password is supplied by the client, the server will terminate th
 
 authentication against the streaming http server uses [basic http authentication](https://en.wikipedia.org/wiki/Basic_access_authentication). that means every request against the server requires a header like the following:
 
-`Authorization: Basic <credentials>`, where `credentials` is the base64 encoded string `username:password`. in the case of the streaming audio server, the `username` is always `default` and the password is the same password used in the websocket service.
+`Authorization: Basic <credentials>`, where `<credentials>` is the base64 encoded string `username:password`. in the case of the streaming audio server, the `username` is always `default` and the password is the same password used in the websocket service.
 
-for example, if the password is set to `mypassword`, `credentials` will be the base64 encoded value of `default:mypassword`, which is `ZGVmYXVsdDpteXBhc3N3b3Jk`. so the entire auth header will be:
+for example, if the password is set to `mypassword`, `<credentials>` will be the base64 encoded value of `default:mypassword`, which is `ZGVmYXVsdDpteXBhc3N3b3Jk`. so the entire auth header will be:
 
 `Authorization: Basic ZGVmYXVsdDpteXBhc3N3b3Jk`
 
-if the header is not present, or the username or password are incorrect, the server will respond with an http 401 (unauthorized). 
+if the auth header is not present, or the username or password are incorrect, the server will respond with an http 401 (unauthorized). 
 
 # websocket messages
 

@@ -16,7 +16,7 @@ the current api is new and subject to change over time. in other words, *here be
 
 # examples
 
-`musikdroid` is an android app that implements most of the functionality described in this document. [the implementation can be found here](https://github.com/clangen/musikcube/tree/master/src/musikdroid)
+`musikdroid` is an android app that implements most of the functionality described in this document. [the implementation can be found here](https://github.com/clangen/musikcube/tree/master/src/musikdroid).
 
 # security
 
@@ -90,6 +90,18 @@ for example, if the password is set to `mypassword`, `<credentials>` will be the
 if the auth header is not present, or the username or password are incorrect, the server will respond with an `http 401 (unauthorized)`. 
 
 # websocket messages
+
+## query optimization
+
+it's not uncommon for users to have very large collections of music -- in some case, 100,000+ tracks. therefore, certain optimizations exist in a subset of queries that can be used to limit and page through the amount of data returned. queries that may return large amounts of data all follow a common pattern and accept the same optional inputs that should be used to optimize performance.
+
+the optimization is a two-step process, as follows:
+
+1. run the query first with `"count_only" : true` specified as an `option`. the backend will run the query, but only return the number of results (but not the results themselves). clients should use this information to estimate the dimensions of extremely large sets of data.
+
+2. run the query again **without** `count_only`, and this time specify an `offset` and a `limit` to only retrieve metadata for the information currently in view -- plus maybe a couple pages before and after.
+
+3. as the user continues to scroll through the list, require subsequent sets of data using `offset` and `limit`.
 
 ## resource types
 
@@ -386,10 +398,31 @@ play all tracks for the specified category (e.g. all tracks by artist "foo" or a
 
 **response**: generic success/failure response.
 
-### query_category
 ### query_tracks
-### query_albums
+query all tracks, optionally filtered by a string with an offset and a limit.
+
+```
+{
+    "name": "query_tracks",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "filter": "<filter string>", /* optional */
+        "count_only": <true | false>, /* optional; default false */
+        "limit": <integer>, /* optional */
+        "offset": <integer> /* optional */
+    }
+}
+```
+
+**note**: see the `query optimization` section for more information.
+
 ### query_tracks_by_category
+
+### query_category
+
+### query_albums
+
 ### query_play_queue_tracks
 
 # http urls

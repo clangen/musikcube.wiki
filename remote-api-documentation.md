@@ -22,11 +22,11 @@ the api is new and subject to change over time. *here be dragons*.
 
 # security
 
-**it's important to understand that, out of the box, the remote api should not be considered safe for use outside of a local area network**. the websockets service only supports a simple password challenge, and the audio http server only supports `Basic` authorization. additionally, these two services do not use ssl or tls. 
+**it's important to understand that, out of the box, the remote api should not be considered safe for use outside of a local area network**. the websockets service only supports a simple password challenge, and the audio http server only handles `Basic` authorization. it does not provide ssl or tls. 
 
 the server also stores the password **in plain text** in a settings file on the local machine.
 
-this can be addressed, somewhat, by using a reverse proxy to provide ssl termination. details in the [ssl-server-setup section](https://github.com/clangen/musikcube/wiki/ssl-server-setup). while this improves things, you should exercise caution if exposing it over the internet. 
+you can fix some of this using a reverse proxy to provide ssl termination. details in the [ssl-server-setup section](https://github.com/clangen/musikcube/wiki/ssl-server-setup). while this improves things, you should exercise caution if exposing it over the internet. 
 
 # websocket message format
 

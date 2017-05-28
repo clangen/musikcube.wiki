@@ -456,6 +456,7 @@ query all tracks, optionally filtered by a string with an offset and a limit.
 
 query all tracks for the specified category (e.g. all tracks by artist "foo" or all tracks with genre "bar")
 
+```
 {
     "name": "query_tracks_by_category",
     "type": "request",
@@ -469,6 +470,7 @@ query all tracks for the specified category (e.g. all tracks by artist "foo" or 
         "offset": <integer> /* optional */
     }
 }
+```
 
 **response** for `count_only` query:
 
@@ -506,9 +508,117 @@ query all tracks for the specified category (e.g. all tracks by artist "foo" or 
 
 ### query_category
 
+retrieve a list of albums/artists/tracks/genres/playlists
+
+**note**: this query does not currently support `limit` and `offset`, but likely will in the future.
+
+**request**:
+```
+{
+    "name": "query_category",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "category": "<album | artist | album_artist | genre | playlist>"
+        "filter": "<filter string>" /* optional */
+    }
+}
+```
+
+**response**:
+```
+{
+    "name": "query_category",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "category": "<album | artist | album_artist | genre | playlist>"
+        "data": [ /* array of category value resources */ ]
+    }
+}
+```
+
 ### query_albums
 
+very similar to `query_category`, but returns `album` resources with additional metadata. it can also be used to retrieve all albums for a specified `artist` or `genre`.
+
+**note**: in the future this method will likely be removed/deprecated, and `query_category` will just return album resources if the user asks for albums. 
+
+**request**:
+```
+{
+    "name": "query_albums",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "category": "<artist | album_artist | genre>", /* optional */
+        "category_id", <int64>, /* optional */
+        "filter": "<filter string>" /* optional */
+    }
+}
+```
+
+**response**:
+```
+{
+    "name": "query_albums",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "category": "album",
+        "data": [ /* array of album resources */ ]
+    }
+}
+```
+
 ### query_play_queue_tracks
+
+query tracks from the current play queue. 
+
+```
+{
+    "name": "query_play_queue_tracks",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "count_only": <true | false>, /* optional; default false */
+        "limit": <integer>, /* optional */
+        "offset": <integer> /* optional */
+    }
+}
+```
+
+**response** for `count_only` query:
+
+```
+{
+    "name": "query_play_queue_tracks",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "data": [ ], /* empty array */
+        "count": <integer>
+    }
+}
+```
+
+**response** for `limit` and `offset` query:
+
+```
+{
+    "name": "query_play_queue_tracks",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "count": <integer>,
+        "limit": <request_limit>,
+        "offset": <request_offset>,
+        "data": [
+            /* array of track resources */
+        ]
+    }
+}
+```
 
 # http urls
 

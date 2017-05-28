@@ -11,3 +11,15 @@ the `musikcube` backend library is written in `c++`, making it somewhat difficul
 before going any further it's necessary to address security. **it's important to understand that, out of the box, the remote api should not be considered safe for use outside of a local area network**. the websockets service only supports a simple password challenge, and the audio http server only supports `Basic` authorization. additionally, these two services do not use ssl or tls. 
 
 this can be addressed, somewhat, by using a reverse proxy to provide ssl termination. details for doing this can be found at [ssl-server-setup](https://github.com/clangen/musikcube/wiki/ssl-server-setup). while this certainly improves things, you exercise caution if expose your setup over the internet. 
+
+# websocket message format
+
+# authentication
+
+## websocket authentication
+
+## http authentication
+
+# websocket messages
+
+# http urls

@@ -243,7 +243,39 @@ remote controlling playback is easy. most messages follow the same basic request
 **important**: all of these messages will implicitly trigger a `playback_overview_changed` broadcast from the server to the client immediately after internal state has been processed and updated.
 
 ### seek_to
+seek to an absolute position in the current track
+
+**request**:
+```
+{
+    "name": "seek_to",
+    "type": "request",
+    "id": "[unique_id]",
+    "options": {
+        "position": 10.0 /* in seconds */
+    }
+}
+```
+
+**response**: generic success/failure response.
+
 ### seek_relative
+seek to a position relative to the current position (i.e. fast-forward or rewind)
+
+**request**:
+```
+{
+    "name": "seek_relative",
+    "type": "request",
+    "id": "[unique_id]",
+    "options": {
+        "position": 10.0 /* in seconds. can be negative for rewind */
+    }
+}
+```
+
+**response**: generic success/failure response.
+
 ### play_at_index
 ### play_all_tracks
 ### play_tracks

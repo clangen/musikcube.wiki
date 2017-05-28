@@ -10,6 +10,8 @@ the `musikcube` backend library is written in `c++`, making it somewhat difficul
 
 before going any further it's necessary to address security. **it's important to understand that, out of the box, the remote api should not be considered safe for use outside of a local area network**. the websockets service only supports a simple password challenge, and the audio http server only supports `Basic` authorization. additionally, these two services do not use ssl or tls. 
 
+also, the server password is currently stored **in plain text** in a settings file on the local machine.
+
 this can be addressed, somewhat, by using a reverse proxy to provide ssl termination. details for doing this can be found at [ssl-server-setup](https://github.com/clangen/musikcube/wiki/ssl-server-setup). while this certainly improves things, you exercise caution if expose your setup over the internet. 
 
 # websocket message format
@@ -33,9 +35,47 @@ the rest of the message structure should be straight forward.
 
 # authentication
 
+authenticating with the websocket and http servers are straight forward.
+
 ## websocket authentication
 
+immediately after connecting to the websocket server, the client must send an `authenticate` message as follows:
+
+```
+{
+    "name": "authenticate",
+    "type": "request",
+    "id": "[generated_id]",
+    "options": { }
+}
+```
+
+upon successful authentication the server will send a response as follows:
+
+```
+{
+    "name": "authenticate",
+    "type": "response",
+    "id": "[original_request_id]",
+    "options": {
+        "authenticated": true
+    }
+}
+```
+
+if an incorrect password is supplied by the client, the server will terminate the connection immediately.
+
 ## http authentication
+
+authentication against the streaming http server uses [basic http authentication](https://en.wikipedia.org/wiki/Basic_access_authentication). that means every request against the server requires a header like the following:
+
+`Authorization: Basic <credentials>`, where `credentials` is the base64 encoded string `username:password`. in the case of the streaming audio server, the `username` is always `default` and the password is the same password used in the websocket service.
+
+for example, if the password is set to `mypassword`, `credentials` will be the base64 encoded value of `default:mypassword`, which is `ZGVmYXVsdDpteXBhc3N3b3Jk`. so the entire auth header will be:
+
+`Authorization: Basic ZGVmYXVsdDpteXBhc3N3b3Jk`
+
+if the header is not present, or the username or password are incorrect, the server will respond with an http 401 (unauthorized). 
 
 # websocket messages
 

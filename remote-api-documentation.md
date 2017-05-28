@@ -79,6 +79,63 @@ if the auth header is not present, or the username or password are incorrect, th
 
 # websocket messages
 
+## resource types
+
+this section describes a few common resource types that are used across multiple messages.
+
+### track
+```
+{
+    "id": [int64],
+    "external_id": "[external id]",
+    "title": "[title]",
+    "album": "[album name]",
+    "album_id": [int64],
+    "album_artist": "[album artist name]",
+    "album_artist_id": [int64],
+    "artist": "[artist name]",
+    "artist_id": [int64],
+    "genre": "[genre name]",
+    "genre_id": [int64]
+}
+```
+
+### album
+```
+{
+    "id": [int64],
+    "title": "[album title]",
+    "album_artist": "[album artist name]",
+    "album_artist_id": [int64]
+}
+```
+
+### category value
+```
+{
+    "id": [int64],
+    "value": "[category (artist/genre/etc) value]",
+}
+```
+
+### playback overview
+```
+{
+    "state": "[stopped | playing | paused]",
+    "repeat_mode": "[none | track | list]",
+    "volume": [0.0 - 1.0],
+    "shuffled": [true | false],
+    "muted": [true | false],
+    "play_queue_count": 10, /* total */
+    "play_queue_position": 2, /* current */
+    "playing_duration": 300.0, /* seconds */
+    "playing_current_time": 10.0, /* seconds */
+    "playing_track": {
+        /* track resource */
+    }   
+}
+```
+
 ## broadcasts (server to client)
 
 ### play_queue_changed
@@ -102,18 +159,7 @@ sent from the server to the client whenever the playback state changes.
     "type": "broadcast",
     "id": "[unique_id]",
     "options": { 
-        "state": "[stopped | playing | paused]",
-        "repeat_mode": "[none | track | list]",
-        "volume": [0.0 - 1.0],
-        "shuffled": [true | false],
-        "muted": [true | false],
-        "play_queue_count": 10, /* total */
-        "play_queue_position": 2, /* current */
-        "playing_duration": 300.0, /* seconds */
-        "playing_current_time": 10.0, /* seconds */
-        "playing_track": {
-            /* track resource */
-        }        
+        /* playback overview resource */     
     }
 }
 ```

@@ -14,7 +14,11 @@ the purpose of this api is to be something small and maintainable that serves th
 
 the current api is new and subject to change over time. in other words, *here be dragons*.
 
-# on security
+# examples
+
+`musikdroid` is an android app that implements most of the functionality described in this document. [the implementation can be found here](https://github.com/clangen/musikcube/tree/master/src/musikdroid)
+
+# security
 
 before going any further it's necessary to address security. **it's important to understand that, out of the box, the remote api should not be considered safe for use outside of a local area network**. the websockets service only supports a simple password challenge, and the audio http server only supports `Basic` authorization. additionally, these two services do not use ssl or tls. 
 

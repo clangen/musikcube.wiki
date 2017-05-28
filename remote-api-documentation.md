@@ -6,6 +6,10 @@ while `musikbox` is a rather complete frontend for `musikcube`, it only appeals 
 
 the `musikcube` backend library is written in `c++`, making it somewhat difficult to integrate with other programming languages and environments. it does, however, have an extensible plugin architecture. this plugin architecture was utilized to expose a language-agnostic, platform-agnostic, "connected" api layer that uses websockets for real time, bidirectional client/server communication, and http for streaming audio data. 
 
+# goal
+
+the purpose of this api is to be something small and maintainable that serves the 95% use case. it's not meant to be an end-all-be-all solution that exposes every single bit of functionality that `musikcube` provides. it's supposed to be something that's easy to tinker with, and can be used to build and prototype custom music players easily and quickly. 
+
 # api stability
 
 the current api is new and subject to change over time. in other words, *here be dragons*.

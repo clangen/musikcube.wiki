@@ -113,6 +113,7 @@ this section describes a few common resource types that are used across multiple
     "id": <int64>,
     "external_id": "<external id>",
     "title": "<title>",
+    "track_num": <int32>,
     "album": "<album name>",
     "album_id": <int64>,
     "album_artist": "<album artist name>",

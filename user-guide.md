@@ -16,7 +16,6 @@ you may also change hotkeys by editing `~/.musikcube/hotkeys.json` and restartin
 - `u` back 10 seconds
 - `o` forward 10 seconds
 - `v` show / hide visualizer
-- `r` repaint the screen
 - `.` toggle repeat mode (off/track/list)
 - `,` (un)shuffle play queue
 - `CTRL+p` pause/resume (globally)

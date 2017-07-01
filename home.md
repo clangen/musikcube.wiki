@@ -6,6 +6,7 @@
 source code and releases are on the [github project page](https://github.com/clangen/musikcube). the website is [here](http://www.musikcube.com)
 
 # suggested reading
+- [build instructions](https://github.com/clangen/musikcube/wiki/building)
 - [raspberry pi server setup](https://github.com/clangen/musikcube/wiki/raspberry-pi)
 - [server ssl termination](https://github.com/clangen/musikcube/wiki/ssl-server-setup)
 - [build your own frontend with remote api](https://github.com/clangen/musikcube/wiki/remote-api-documentation)

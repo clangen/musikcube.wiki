@@ -8,9 +8,12 @@ the following instructions detail configuring ssl termination using nginx and [l
 
 # install nginx and certbot
 
-`certbot` is used to acquire ssl certificates from letsencrypt. let's install it:
+first, install `nginx`:
 
 * `sudo apt-get install nginx`
+
+next, let's install `certbot`. we will use this to obtain ssl certificates from letsencrypt:
+
 * `echo 'deb http://httpredir.debian.org/debian jessie-backports main contrib non-free' | sudo tee -a /etc/apt/sources.list.d/jessie-backports.list`
 * `sudo apt-get update`
 * `sudo apt-get install certbot -t jessie-backports`

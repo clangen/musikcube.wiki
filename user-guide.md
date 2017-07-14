@@ -1,4 +1,13 @@
+# important info
+
+in the section below you will see some references to keys in the following format: `M-x`. this means you must hold your `meta` key down and press the `x` button. what is the `meta` key?
+
+- in windows `ALT` is the `M`eta key
+- on macos you should configure your terminal emulator to treat your left alt key as "+Esc" (preferred) or "Meta". both `iTerm` and `Terminal.app` support this functionality.
+- in linux your mileage may vary, and you will may need to consult your docs. in general, however, i've found the left `ALT` seems to work most of the time.
+
 # keyboard shorcuts 
+
 the hotkeys listed below can generally be used at any time; however, if an input field is focused some may not work. you can enter command mode by pressing `ESC`, which will highlight the bottom command bar and accept all hotkeys. command mode may be deactivated by pressing `ESC` again.
 
 you may also change hotkeys by editing `~/.musikcube/hotkeys.json` and restarting the app. a hotkey tester is provided in the settings screen.
@@ -53,8 +62,3 @@ you can manipulate the play `play queue` as follows:
 - `M-UP` (`CTRL-UP` on macos) move the selected track up
 - `M-DOWN` (`CTRL-DOWN` on macos) move the selected track down
 - `DEL` (`BACKSPACE` on macos) delete the selected track
-
-a couple important **notes**:
-
-- on macos make sure you configure your terminal emulator to treat your left alt key as "+Esc" or "Meta"
-- `ALT` is the `M`odifier key in the windows build

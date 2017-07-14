@@ -2,8 +2,8 @@
 
 in the section below you will see some references to keys in the following format: `M-x`. this means you must hold your `Meta` key down and press the `x` button. what is the `Meta` key?
 
-- in windows `ALT` is the `M`eta key
-- on macos you should configure your terminal emulator to treat your left alt key as "+Esc" (preferred) or "Meta". both `iTerm` and `Terminal.app` support this functionality.
+- in windows `ALT` is the `Meta` key
+- on macos you should configure your terminal emulator to treat your left alt key as `+Esc` (preferred) or `Meta`. both `iTerm` and `Terminal.app` support this functionality.
 - in linux your mileage may vary, and you will may need to consult your docs. in general, however, i've found the left `ALT` seems to work most of the time.
 
 # keyboard shorcuts 

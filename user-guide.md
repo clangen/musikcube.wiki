@@ -71,11 +71,11 @@ you can manipulate the play `play queue` as follows:
 
 if you're a windows user there are a few global hotkeys available to you. these hotkeys can be used at any time, as long as `musikbox` is running, regardless of which application is in the foreground:
 
-- `LCTRL + LALT + F1`: toggle pause/play
-- `LCTRL + LALT + F2`: stop playback and free resources
-- `LCTRL + LALT + j`: previous track
-- `LCTRL + LALT + l`: next track
-- `LCTRL + LALT + i`: volume up
-- `LCTRL + LALT + k`: volume down
-- `LCTRL + LALT + m`: toggle mute
-- `LCTRL + LALT + F8`: toggle shuffle
+- `RCTRL + RALT + F1`: toggle pause/play
+- `RCTRL + RALT + F2`: stop playback and free resources
+- `RCTRL + RALT + j`: previous track
+- `RCTRL + RALT + l`: next track
+- `RCTRL + RALT + i`: volume up
+- `RCTRL + RALT + k`: volume down
+- `RCTRL + RALT + m`: toggle mute
+- `RCTRL + RALT + F8`: toggle shuffle

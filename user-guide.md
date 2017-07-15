@@ -53,6 +53,10 @@ and a couple hotkeys that are specific to the `library` view:
 - `M-ENTER` show a context menu for the currently selected item (album, artist, genre, track)
 - `SPACE` pause/resume
 
+if you have any list of tracks focused:
+
+- `M-a` hot-swaps the current play queue with the selected list of tracks, without interrupting playback
+
 you can manipulate the play `play queue` as follows:
 
 - `M-s` save current queue as a playlist

@@ -24,7 +24,7 @@ most keyboard shortcuts can be changed by editing `~/.musikcube/hotkeys.json` an
 
 ![hotkey tester demo](https://raw.githubusercontent.com/clangen/clangen-projects-static/b8c6c7c943529ebe2f44c686c96cc5436d7eb0aa/musikcube/gifs/musikbox_hotkey_tester.gif)
 
-# keyboard shorcuts 
+# default keys 
 
 general navigation:
 

@@ -26,7 +26,7 @@ most keyboard shortcuts can be changed by editing `~/.musikcube/hotkeys.json` an
 
 # default keys 
 
-general navigation:
+general navigation (can't be changed):
 
 - `ESC` focus the command bar
 - `TAB` select next window

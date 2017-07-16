@@ -32,7 +32,7 @@ general navigation:
 - `TAB` select next window
 - `SHIFT+TAB` select previous window
 - `CTRL+d` quit
-- `UP`, `DOWN`, `PAGE_UP`, `PAGE_DOWN`, `HOME` and `END` should all behave as you'd expect
+- `UP`, `DOWN`, `LEFT`, `RIGHT`, `PAGE_UP`, `PAGE_DOWN`, `HOME` and `END` should all behave as you'd expect
 
 main view switching:
 

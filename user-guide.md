@@ -8,7 +8,7 @@ what is the `Meta` key?
 - on macos you should configure your terminal emulator to treat your left alt key as `+Esc` (preferred) or `Meta`. both `iTerm` and `Terminal.app` support this functionality.
 - in linux your mileage may vary, and you may need to consult your docs. in general, however, i've found the left `ALT` seems to work most of the time.
 
-similarly, you may see references to keys that look like this: `^D`. on all supported platforms, the `^` symbol is synonymous with `CTRL`, so `^D` means `CTRL+D`.
+similarly, you will see references to keys that look like this: `^D`. on all supported platforms, the `^` symbol is synonymous with `CTRL`, so `^D` means `CTRL+D`.
 
 # the "command bar"
 
@@ -52,8 +52,8 @@ playback:
 - `.` toggle repeat mode (off/track/list)
 - `,` (un)shuffle play queue
 - `v` show / hide visualizer
-- `CTRL+p` pause/resume (globally)
-- `CTRL+x` stop (unload streams, free resources)
+- `^P` pause/resume (globally)
+- `^X` stop (unload streams, free resources)
 
 in the `library` view: 
 
@@ -70,8 +70,8 @@ in the `library` view:
     - `M-s` save the currently selected playlist
     - `DEL` (`BACKSPACE` on macos) in the playlists pane: delete the selected playlist
     - `M-r` rename the selected playlist
-    - `M-UP` (`CTRL-UP` on macos) move the selected track up
-    - `M-DOWN` (`CTRL-DOWN` on macos) move the selected track down
+    - `M-UP` (`^UP` on macos) move the selected track up
+    - `M-DOWN` (`^DOWN` on macos) move the selected track down
     - `DEL` (`BACKSPACE` on macos) in the tracks pane: delete the selected track
 - `x` jump to playing artist/album/genre in browse view
 - `M-ENTER` show a context menu for the currently selected item (album, artist, genre, track)
@@ -87,8 +87,8 @@ in the `play queue` view:
 - `M-l` load a previously saved playlist
 - `M-x` delete a previously saved playlist
 - `M-r` rename a playlist
-- `M-UP` (`CTRL-UP` on macos) move the selected track up
-- `M-DOWN` (`CTRL-DOWN` on macos) move the selected track down
+- `M-UP` (`^UP` on macos) move the selected track up
+- `M-DOWN` (`^DOWN` on macos) move the selected track down
 - `DEL` (`BACKSPACE` on macos) delete the selected track
 
 # global hotkeys

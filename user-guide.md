@@ -16,6 +16,8 @@ the hotkeys listed below can generally be used at any time; however, if an input
 
 ![command bar demo](https://raw.githubusercontent.com/clangen/clangen-projects-static/b8c6c7c943529ebe2f44c686c96cc5436d7eb0aa/musikcube/gifs/musikbox_command_bar.gif)
 
+note that when the command bar is focused you can use the `LEFT` and `RIGHT` arrow keys to change the selected view. `ENTER` will accept the selection, `ESC` will abort and return you to the previously selected control.
+
 # changing shortcuts
 
 most keyboard shortcuts can be changed by editing `~/.musikcube/hotkeys.json` and restarting the app. a hotkey tester is provided in the settings screen to help you identify valid shortcuts.

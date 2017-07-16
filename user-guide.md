@@ -1,22 +1,43 @@
-# important info
+# the "Meta" key
 
-in the section below you will see some references to keys in the following format: `M-x`. this means you must hold your `Meta` key down and press the `x` button. what is the `Meta` key?
+in the sections below you will see references to keys in the following format: `M-x`. this means you must hold your `Meta` key down and press the `x` button.
+
+what is the `Meta` key?
 
 - in windows `ALT` is the `Meta` key
 - on macos you should configure your terminal emulator to treat your left alt key as `+Esc` (preferred) or `Meta`. both `iTerm` and `Terminal.app` support this functionality.
 - in linux your mileage may vary, and you may need to consult your docs. in general, however, i've found the left `ALT` seems to work most of the time.
 
-# keyboard shorcuts 
+# the "command bar"
 
 the hotkeys listed below can generally be used at any time; however, if an input field is focused some may not work. you can enter command mode by pressing `ESC`, which will highlight the bottom command bar and accept all hotkeys. command mode may be deactivated by pressing `ESC` again.
 
-you may also change hotkeys by editing `~/.musikcube/hotkeys.json` and restarting the app. a hotkey tester is provided in the settings screen.
+![command bar demo](https://raw.githubusercontent.com/clangen/clangen-projects-static/b8c6c7c943529ebe2f44c686c96cc5436d7eb0aa/musikcube/gifs/musikbox_command_bar.gif)
 
+# changing shortcuts
+
+most keyboard shortcuts can be changed by editing `~/.musikcube/hotkeys.json` and restarting the app. a hotkey tester is provided in the settings screen to help you identify valid shortcuts.
+
+![hotkey tester demo](https://raw.githubusercontent.com/clangen/clangen-projects-static/b8c6c7c943529ebe2f44c686c96cc5436d7eb0aa/musikcube/gifs/musikbox_hotkey_tester.gif)
+
+# keyboard shorcuts 
+
+general navigation:
+
+- `ESC` focus the command bar
 - `TAB` select next window
 - `SHIFT+TAB` select previous window
+- `CTRL+d` quit
+- `UP`, `DOWN`, `PAGE_UP`, `PAGE_DOWN`, `HOME` and `END` should all behave as you'd expect
+
+main view switching:
+
 - `~` switch to console view
 - `a` switch to library view
 - `s` switch to settings view
+
+playback:
+
 - `i` volume up 5%
 - `k` volume down 5%
 - `m` toggle volume mute
@@ -24,14 +45,13 @@ you may also change hotkeys by editing `~/.musikcube/hotkeys.json` and restartin
 - `l` next track
 - `u` back 10 seconds
 - `o` forward 10 seconds
-- `v` show / hide visualizer
 - `.` toggle repeat mode (off/track/list)
 - `,` (un)shuffle play queue
+- `v` show / hide visualizer
 - `CTRL+p` pause/resume (globally)
 - `CTRL+x` stop (unload streams, free resources)
-- `CTRL+d` quit 
 
-and a couple hotkeys that are specific to the `library` view: 
+in the `library` view: 
 
 - `b` show browse view
 - `n` show play queue
@@ -57,7 +77,7 @@ if you have any list of tracks focused:
 
 - `M-a` hot-swaps the current play queue with the selected list of tracks, without interrupting playback
 
-you can manipulate the play `play queue` as follows:
+in the `play queue` view:
 
 - `M-s` save current queue as a playlist
 - `M-l` load a previously saved playlist

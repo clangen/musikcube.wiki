@@ -5,7 +5,9 @@ in the sections below you will see references to keys in the following format: `
 what is the `Meta` key?
 
 - in windows `ALT` is the `Meta` key
-- on macos you should configure your terminal emulator to treat your left alt key as `+Esc` (preferred) or `Meta`. both `iTerm` and `Terminal.app` support this functionality.
+- on macos you should configure your terminal emulator to treat your left alt/option key as the `Meta`. 
+  - in `iTerm`: Preferences > Profiles > Keys > Left option key acts as > +Esc (**note**: make sure you use +Esc in the iTerm configuration, and **not** Meta. yes, this is confusing.)
+  - in `Terminal.app`: Preferences > Profiles > Keyboard > Use Option as Meta key
 - in linux your mileage may vary, and you may need to consult your docs. in general, however, i've found the left `ALT` seems to work most of the time.
 
 similarly, you will see references to keys that look like this: `^D`. on all supported platforms, the `^` symbol is synonymous with `CTRL`, so `^D` means `CTRL+D`.

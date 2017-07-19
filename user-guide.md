@@ -36,7 +36,7 @@ general navigation (can't be changed):
 - `ENTER` activate or toggle the selected item
 - `M-ENTER` show context menu for the selected item
 - `UP`, `DOWN`, `LEFT`, `RIGHT`, `PAGE_UP`, `PAGE_DOWN`, `HOME` and `END` should all behave as you'd expect
-- `CTRL+d` quit
+- `^D` quit
 
 main view switching:
 

@@ -30,11 +30,13 @@ most keyboard shortcuts can be changed by editing `~/.musikcube/hotkeys.json` (`
 
 general navigation (can't be changed):
 
-- `ESC` focus the command bar
+- `ESC` focus/defocus the command bar
 - `TAB` select next window
 - `SHIFT+TAB` select previous window
-- `CTRL+d` quit
+- `ENTER` 'activate' selected item
+- `M-ENTER` show context menu for selected item
 - `UP`, `DOWN`, `LEFT`, `RIGHT`, `PAGE_UP`, `PAGE_DOWN`, `HOME` and `END` should all behave as you'd expect
+- `CTRL+d` quit
 
 main view switching:
 

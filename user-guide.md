@@ -1,4 +1,4 @@
-# intro: "Meta" and "^" modifier keys
+# "Meta" and "^" modifier keys
 
 in the sections below you will see references to keys in the following format: `M-x`. this means you must hold your `Meta` key down and press the `x` button. 
 

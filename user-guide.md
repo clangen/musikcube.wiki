@@ -48,9 +48,9 @@ playback:
 
 - `i` volume up 5%
 - `k` volume down 5%
-- `m` toggle volume mute
 - `j` previous track
 - `l` next track
+- `m` toggle volume mute
 - `u` back 10 seconds
 - `o` forward 10 seconds
 - `.` toggle repeat mode (off/track/list)

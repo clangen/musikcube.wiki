@@ -33,8 +33,8 @@ general navigation (can't be changed):
 - `ESC` focus/defocus the command bar
 - `TAB` select next window
 - `SHIFT+TAB` select previous window
-- `ENTER` 'activate' selected item
-- `M-ENTER` show context menu for selected item
+- `ENTER` activate or toggle the selected item
+- `M-ENTER` show context menu for the selected item
 - `UP`, `DOWN`, `LEFT`, `RIGHT`, `PAGE_UP`, `PAGE_DOWN`, `HOME` and `END` should all behave as you'd expect
 - `CTRL+d` quit
 

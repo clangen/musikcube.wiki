@@ -97,7 +97,7 @@ in the `play queue` view:
 
 # system-wide hotkeys
 
-if you're a windows user there are a few system-wide hotkeys available to you. they can be used at any time, as long as `musikbox` is running, regardless of which application is in the foreground:
+if you're a windows user there are a few system-wide hotkeys available to you. they can be used at any time, as long as `musikcube` is running, regardless of which application is in the foreground:
 
 - `RCTRL + RALT + F1`: toggle pause/play
 - `RCTRL + RALT + F2`: stop playback and free resources

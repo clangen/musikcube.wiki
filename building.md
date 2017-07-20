@@ -1,5 +1,5 @@
-# building
-this document describes to how compile musikcube (and musikbox) on all supported platforms
+# overview
+this document describes to how compile musikcube on all supported platforms
 
 ## windows
 
@@ -18,7 +18,7 @@ you'll need [homebrew](http://brew.sh/) to install the required dependencies.
 - `cmake .`
 - `make`
 - `cd bin`
-- `./musikbox`
+- `./musikcube`
 
 ## linux
 
@@ -29,4 +29,4 @@ you'll need [homebrew](http://brew.sh/) to install the required dependencies.
 - `cmake .`
 - `make`
 - `sudo make install`
-- `musikbox`
+- `musikcube`

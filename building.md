@@ -35,3 +35,17 @@ you'll need [homebrew](http://brew.sh/) to install the required dependencies.
 - `make`
 - `sudo make install`
 - `musikcube`
+
+## troubleshooting
+
+### compiler cannot find `<ncursesw/curses.h>`
+
+there are two versions of the ncurses headers, one which has "wide character" support, and one that doesn't. musikcube requires the wide version. in many cases (Debian/Ubuntu), Linux distributions have both. The non-wide version is usually in `/usr/include`, and the wide-version is is `/usr/include/ncursesw`.
+
+ArchLinux (and variants like Manjaro) seem to only ship the "wide" version. But it exists in in `/usr/include`, and not `/usr/include/ncursesw` as it does it other distros. see comments here: https://bugs.archlinux.org/task/17590
+
+the CMake build script explicitly detects a few distributions where this is the case. However, it generally assumes that the `curses.h` lives in `/usr/include/ncursesw`. implicitly falling back to `/usr/include` is dangerous -- it may allow compiles to succeed, but there will almost certainly crash at runtime.
+
+if you are using a distribution that only supplies the "wide-character" variant of ncurses, and you know those headers are in `/usr/include` and not `/usr/include/ncursesw`, you should invoke CMake with the `-DNO_NCURSESW` flag as follows:
+
+`cmake -DNO_NCURSESW .` instead of the more standard `cmake .`

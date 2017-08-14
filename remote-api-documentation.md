@@ -1,6 +1,6 @@
 # intro
 
-while `musikcube` is a rather complete frontend for `musikcore`, it only appeals to a very niche audience. while on the desktop, most users prefer point-and-click, drag-and-drop user interfaces. additionally, in recent years, there has been a significant paradigm shift from thick desktop clients to thin web clients and native mobile apps. 
+while `musikcube` is a rather complete frontend for `musikcore`, it only appeals to a very niche audience. on the desktop most users prefer point-and-click, drag-and-drop user interfaces. also in recent years, there has been a significant paradigm shift from thick desktop clients to thin web clients and native mobile apps. 
 
 the `musikcore` backend library is written in `c++`, making it somewhat difficult to integrate with other programming languages and frameworks. it does, however, have an extensible plugin architecture. this plugin architecture was utilized to expose a small language-agnostic, platform-agnostic, "connected" api layer that uses websockets for realtime, bidirectional client/server communication, and http for streaming audio data. 
 

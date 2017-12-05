@@ -467,7 +467,6 @@ response:
             { "<external_id>": { <track_resource> },
             ...
         }
-        "count": <integer>
     }
 }
 ```

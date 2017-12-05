@@ -732,7 +732,42 @@ playlists can be saved with either an list of track `external_ids`, or by using 
 
 ### append_to_playlist
 
-todo
+this query is used to add one or more tracks to the specified playlist, at the optionally specified offset. tracks can either be added explicitly with an array of `external_ids`, or by using a `query_tracks_by_category`, similar to `save_playlist`:
+
+**using external_ids:**
+
+```
+{
+    "name": "append_to_playlist",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "playlist_id": <int64>,
+        "offset": <integer>, /* optional */
+        "external_ids": [ <list_of_external_ids> ]
+    }
+}
+```
+
+**using a `query_tracks_by_category` subquery:**
+
+```
+{
+    "name": "append_to_playlist",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "playlist_id": <int64>,
+        "offset": "<new_playlist_name>",
+        "subquery": {
+           /* options from query_tracks_by_category. see documentation 
+           for this request */
+        }
+    }
+}
+```
+
+**response**: generic success/failure response.
 
 ### remove_tracks_from_playlist
 

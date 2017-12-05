@@ -688,15 +688,16 @@ playlists can be saved with either an list of track `external_ids`, or by using 
     "type": "request",
     "id": "<unique_id>",
     "options": {
-        "playlist_id": <int64>, /* optional. if specified, overrides this playlist. 
-                                otherwise, a new playlist will be created */
+        "playlist_id": <int64>, /* optional. if specified, overrides this 
+                                playlist. otherwise, a new playlist will be 
+                                created */
         "playlist_name": "<new_playlist_name>",
         "external_ids": [ <list_of_external_ids> ]
     }
 }
 ```
 
-**using a category_query:**
+**using a `query_tracks_by_category` subquery:**
 
 ```
 {
@@ -704,8 +705,9 @@ playlists can be saved with either an list of track `external_ids`, or by using 
     "type": "request",
     "id": "<unique_id>",
     "options": {
-        "playlist_id": <int64>, /* optional. if specified, overrides this playlist. 
-                                otherwise, a new playlist will be created */
+        "playlist_id": <int64>, /* optional. if specified, overrides this 
+                                playlist. otherwise, a new playlist will be 
+                                created */
         "playlist_name": "<new_playlist_name>",
         "subquery": {
            /* options from query_tracks_by_category. see documentation 

@@ -440,6 +440,40 @@ query all tracks, optionally filtered by a string with an offset and a limit.
 
 **note**: see the `query optimization` section for more information.
 
+### query_tracks_by_external_ids
+
+get metadata for all tracks with the specified external_ids
+
+```
+{
+    "name": "query_tracks_by_external_ids",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "external_ids": [<external_ids>]
+    }
+}
+```
+
+response:
+
+```
+{
+    "name": "query_tracks_by_external_ids",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "data": {
+            { "<external_id>": { <track_resource> },
+            ...
+        }
+        "count": <integer>
+    }
+}
+```
+
+**note**: returned tracks will not be in order; rather, they will be in an object that maps the external_id to the track resource object.
+
 ### query_tracks_by_category
 
 query all tracks for the specified category (e.g. all tracks by artist "foo" or all tracks with genre "bar")
@@ -498,7 +532,9 @@ query all tracks for the specified category (e.g. all tracks by artist "foo" or 
 
 retrieve a list of albums/artists/tracks/genres/playlists
 
-**note**: this query does not currently support `limit` and `offset`, but likely will in the future.
+**note 1**: this query does not currently support `limit` and `offset`, but likely will in the future.
+
+**note 2**: the results of the query can be further filtered by a basic predicate that consists of a different category type and corresponding category id. for example: you can get all `albums` with `genre=xyz`. note that predicates are not supported for playlist requests.
 
 **request**:
 ```
@@ -507,8 +543,10 @@ retrieve a list of albums/artists/tracks/genres/playlists
     "type": "request",
     "id": "<unique_id>",
     "options": {
-        "category": "<album | artist | album_artist | genre | playlist>"
-        "filter": "<filter string>" /* optional */
+        "category": "<album | artist | album_artist | genre | playlist>",
+        "filter": "<filter string>", /* optional */
+        "predicate_category": "<album | artist | album_artist | genre>", /* optional */
+        "predicate_id": <category id> /* optional */
     }
 }
 ```

@@ -628,3 +628,11 @@ the format of the url is as follows:
 **note 2**: the transcoder will only run if the `bitrate` parameter is present and valid. otherwise, no downsampling will be performed, and the requested file will be returned without transformation. 
 
 **note 3**: make sure you url encode the `<external_id>` in the path! library plugins can format external ids however they wish, and may include characters that need to be encoded! 
+
+## album artwork
+
+similar to the audio data requests, album artwork can be obtained using the following url:
+
+`http://host:port/thumbnail/<thumbnail_id>`
+
+the `thumbnail_id` value can be found in both album and track resources.

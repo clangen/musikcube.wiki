@@ -645,6 +645,37 @@ query tracks from the current play queue.
 }
 ```
 
+### rename_playlist
+
+```
+{
+    "name": "rename_playlist",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "playlist_id": <int64>, 
+        "playlist_name": "<new_playlist_name>"
+    }
+}
+```
+
+**response**: generic success/failure response.
+
+### delete_playlist
+
+```
+{
+    "name": "delete_playlist",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "playlist_id": <int64>
+    }
+}
+```
+
+**response**: generic success/failure response.
+
 ### save_playlist
 
 playlists can be saved with either an list of track `external_ids`, or by using a `query_tracks_by_category` subquery (e.g. albums by "foo").
@@ -677,7 +708,8 @@ playlists can be saved with either an list of track `external_ids`, or by using 
                                 otherwise, a new playlist will be created */
         "playlist_name": "<new_playlist_name>",
         "subquery": {
-           /* options from query_tracks_by_category. see documentation for this request */
+           /* options from query_tracks_by_category. see documentation 
+           for this request */
         }
     }
 }
@@ -696,38 +728,11 @@ playlists can be saved with either an list of track `external_ids`, or by using 
 }
 ```
 
-### rename_playlist
+### append_to_playlist
 
-```
-{
-    "name": "rename_playlist",
-    "type": "request",
-    "id": "<unique_id>",
-    "options": {
-        "playlist_id": <int64>, 
-        "playlist_name": "<new_playlist_name>"
-    }
-}
-```
+todo
 
-**response**: generic success/failure response.
-
-### delete_playlist
-
-```
-{
-    "name": "delete_playlist",
-    "type": "request",
-    "id": "<unique_id>",
-    "options": {
-        "playlist_id": <int64>
-    }
-}
-```
-
-**response**: generic success/failure response.
-
-### append_tracks_to_playlist
+### remove_tracks_from_playlist
 
 todo
 

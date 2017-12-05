@@ -750,6 +750,7 @@ this complexity exists because it's completely possible (and actually quite comm
     "type": "request",
     "id": "<unique_id>",
     "options": {
+        "playlist_id": <int64>
         "external_ids": [ <list_of_external_ids> ],
         "sort_orders": [ <list_of_indices> ] /* 0-based offsets */
     }

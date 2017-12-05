@@ -736,7 +736,38 @@ todo
 
 ### remove_tracks_from_playlist
 
-todo
+use this to remove tracks from a playlist. 
+
+the input to this query is two arrays: 
+  1. a list of external ids
+  2. the corresponding indices of these external ids in the playlist
+
+this complexity exists because it's completely possible (and actually quite common) for the same song to exist in a playlist multiple times. if indices are not specified, it would not be possible for the server to figure out which to remove. 
+
+```
+{
+    "name": "remove_tracks_from_playlist",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "external_ids": [ <list_of_external_ids> ],
+        "sort_orders": [ <list_of_indices> ] /* 0-based offsets */
+    }
+}
+```
+
+**response**:
+
+```
+{
+    "name": "remove_tracks_from_playlist",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "count": <integer> /* number of elements removed */
+    }
+}
+```
 
 # http urls
 

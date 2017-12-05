@@ -645,6 +645,92 @@ query tracks from the current play queue.
 }
 ```
 
+### save_playlist
+
+playlists can be saved with either an list of track `external_ids`, or by using a `query_tracks_by_category` subquery (e.g. albums by "foo").
+
+**using external_ids:**
+
+```
+{
+    "name": "save_playlist",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "playlist_id": <int64>, /* optional. if specified, overrides this playlist. 
+                                otherwise, a new playlist will be created */
+        "playlist_name": "<new_playlist_name>",
+        "external_ids": [ <list_of_external_ids> ]
+    }
+}
+```
+
+**using a category_query:**
+
+```
+{
+    "name": "save_playlist",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "playlist_id": <int64>, /* optional. if specified, overrides this playlist. 
+                                otherwise, a new playlist will be created */
+        "playlist_name": "<new_playlist_name>",
+        "subquery": {
+           /* options from query_tracks_by_category. see documentation for this request */
+        }
+    }
+}
+```
+
+**response:**
+
+```
+{
+    "name": "save_playlist",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "playlist_id": <int64> /* id of the playlist created/updated */
+    }
+}
+```
+
+### rename_playlist
+
+```
+{
+    "name": "rename_playlist",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "playlist_id": <int64>, 
+        "playlist_name": "<new_playlist_name>"
+    }
+}
+```
+
+**response**: generic success/failure response.
+
+### delete_playlist
+
+```
+{
+    "name": "delete_playlist",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "playlist_id": <int64>
+    }
+}
+```
+
+**response**: generic success/failure response.
+
+### append_tracks_to_playlist
+
+todo
+
 # http urls
 
 ## audio data

@@ -758,7 +758,7 @@ this query is used to add one or more tracks to the specified playlist, at the o
     "id": "<unique_id>",
     "options": {
         "playlist_id": <int64>,
-        "offset": "<new_playlist_name>",
+        "offset": "<integer>", /* optional */
         "subquery": {
            /* options from query_tracks_by_category. see documentation 
            for this request */

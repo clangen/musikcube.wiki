@@ -58,7 +58,9 @@ immediately after connecting to the websocket server, the client must send an `a
     "name": "authenticate",
     "type": "request",
     "id": "<unique_id>",
-    "options": { }
+    "options": {
+        "password": "<password>"
+    }
 }
 ```
 

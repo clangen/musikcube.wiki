@@ -36,7 +36,7 @@ you'll need [homebrew](http://brew.sh/) to install the required dependencies.
 - `cd musikcube`
 - `cmake .`
 - `make`
-- `cmake . (yes, this is goofy but required after the initial `make`. TODO: fix this.)
+- `cmake .` (yes, run it again after 'make'. TODO: fix this.)
 - `sudo make install`
 - `musikcube`
 

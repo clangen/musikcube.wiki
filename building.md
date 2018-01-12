@@ -20,7 +20,7 @@ you'll need [homebrew](http://brew.sh/) to install the required dependencies.
 - `cd bin`
 - `./musikcube`
 
-## linux
+## linux and bsd
 
 - install the following libraries and their development packages: `cmake boost libogg vorbis flac faad2 ncurses zlib asound pulse libcurl libmicrohttpd libmp3lame`
   - **ubuntu**
@@ -31,6 +31,7 @@ you'll need [homebrew](http://brew.sh/) to install the required dependencies.
     - `sudo zypper install libfaad-devel libcurl-devel libmicrohttpd-devel boost_1_64-devel cmake ncurses5-devel libogg-devel libvorbis-devel flac-devel liblame3-devel pulseaudio libpulse-devel alsa-devel zlib-devel`
   - **fedora**: `sudo dnf install gcc-c++ cmake boost-devel libogg-devel libvorbis-devel flac-devel faad2-devel ncurses-devel zlib-devel alsa-lib-devel pulseaudio-libs-devel libcurl-devel libmicrohttpd-devel lame-devel`
   - **arch**: `sudo pacman -S faad2 libogg libvorbis flac libmicrohttpd lame cmake ncurses boost pulseaudio libpulse alsa-lib curl`
+  - **freebsd**: `port install boost-all curl libvorbis libogg flac libmicrohttpd faad2 alsa-lib cmake sndio`
 - `git clone https://github.com/clangen/musikcube.git --recursive`
 - `cd musikcube`
 - `cmake .`

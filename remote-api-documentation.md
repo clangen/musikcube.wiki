@@ -490,7 +490,14 @@ query all tracks for the specified category (e.g. all tracks by artist "foo" or 
         "filter": "<filter string>", /* optional */
         "count_only": <true | false>, /* optional; default false */
         "limit": <integer>, /* optional */
-        "offset": <integer> /* optional */
+        "offset": <integer>, /* optional */
+        "predicates": [ /* optional */
+            {
+                "category": "<album | artist | album_artist | genre | etc>",
+                "id": <int64>
+            },
+            ...
+        ]
     }
 }
 ```
@@ -527,7 +534,35 @@ query all tracks for the specified category (e.g. all tracks by artist "foo" or 
 }
 ```
 
-**note**: see the `query optimization` section for more information.
+**note 1**: see the `query optimization` section for more information.
+
+**note 2**: the results of the query can be further filtered by a list of predicates that contain category type and corresponding category id. currently, all specified predicates will be joined via `AND`. for example: you can get all `albums` with `genre=foo AND year=bar`. note that predicates are not supported for playlist requests.
+
+### list_categories
+
+used to retrieve a list of all metadata categories that may be used for subsequent queries
+
+**request**:
+```
+{
+    "name": "list_categories",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": { /* none */ }
+}
+```
+
+**response**:
+```
+{
+    "name": "query_category",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "data": ["artist", "album", ...]
+    }
+}
+```
 
 ### query_category
 
@@ -535,7 +570,7 @@ retrieve a list of albums/artists/tracks/genres/playlists
 
 **note 1**: this query does not currently support `limit` and `offset`, but likely will in the future.
 
-**note 2**: the results of the query can be further filtered by a basic predicate that consists of a different category type and corresponding category id. for example: you can get all `albums` with `genre=xyz`. note that predicates are not supported for playlist requests.
+**note 2**: the results of the query can be further filtered by a list of predicates that contain category type and corresponding category id. currently, all specified predicates will be joined via `AND`. for example: you can get all `albums` with `genre=foo AND year=bar`. note that predicates are not supported for playlist requests.
 
 **request**:
 ```
@@ -546,8 +581,13 @@ retrieve a list of albums/artists/tracks/genres/playlists
     "options": {
         "category": "<album | artist | album_artist | genre | playlist>",
         "filter": "<filter string>", /* optional */
-        "predicate_category": "<album | artist | album_artist | genre>", /* optional */
-        "predicate_id": <category id> /* optional */
+        "predicates": [ /* optional */
+            {
+                "category": "<album | artist | album_artist | genre | etc>",
+                "id": <int64>
+            },
+            ...
+        ]
     }
 }
 ```

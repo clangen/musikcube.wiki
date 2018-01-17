@@ -555,7 +555,7 @@ used to retrieve a list of all metadata categories that may be used for subseque
 **response**:
 ```
 {
-    "name": "query_category",
+    "name": "list_categories",
     "type": "response",
     "id": "<request_id>",
     "options": {
@@ -846,6 +846,155 @@ this complexity exists because it's completely possible (and actually quite comm
     }
 }
 ```
+
+### run_indexer (0.36.0+)
+
+used to remotely start a rescan of the user's metadata. the caller may choose between `reindex` (which will only scan files that have been updated since the last scan), or `rebuild`, which will rescan all files regardless of update time.
+
+**request**:
+```
+{
+    "name": "run_indexer",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": { 
+        "type": "<reindex | rebuild>"
+    }
+}
+```
+
+**response**: generic success/failure response.
+
+### list_output_drivers (0.36.0+)
+
+returns a list of available output drivers and their respective devices. the response also includes the currently selected driver and device.
+
+**request**:
+```
+{
+    "name": "list_output_drivers",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": { /* none */ }
+}
+```
+
+**response**:
+```
+{
+    "name": "list_output_drivers",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "selected": {
+            "driver_name": "<string>",
+            "device_id": "<string>"
+        },
+        "all": [
+            {
+                "driver_name": "<string>",
+                "devices": [
+                   {
+                       "device_name": "<string>",
+                       "device_id": "<string>"
+                   },
+                   ...
+                ],
+                ...
+            },
+            ...
+        ]
+    }
+}
+```
+
+### set_default_output_driver (0.36.0+)
+
+used to set the playback system's default driver and device. this call will automatically re-route playback to the newly specified device, immediately.
+
+**request**:
+```
+{
+    "name": "set_default_output_driver",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "driver_name": "<string>",
+        "device_id": "<string>" /* optional. */
+    }
+}
+```
+
+**response**: generic success/failure response.
+
+### get_gain_settings (0.36.0+)
+
+retrieves preamp and replaygain settings
+
+**request**: 
+```
+{
+    "name": "get_gain_settings",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": { /* none */ }
+}
+```
+
+**response**: 
+```
+{
+    "name": "get_gain_settings",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "replaygain_mode": "<disabled | album | track>",
+        "preamp_gain": <float32 -20.0..20.0>
+    }
+}
+```
+
+### update_gain_settings (0.36.0+)
+
+**request**: 
+```
+{
+    "name": "update_gain_settings",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "replaygain_mode": "<disabled | album | track>",
+        "preamp_gain": <float32 -20.0..20.0>
+    }
+}
+```
+
+**response**: generic success/failure response.
+
+### get_transport_type (0.36.0+)
+
+returns the currently selected transport type ("gapless" or "crossfade")
+
+**request**: 
+```
+    todo_request
+```
+
+**response**: 
+```
+    todo_response
+```
+
+### set_transport_type (0.36.0+)
+
+updates the currently selected transport type ("gapless" or "crossfade")
+
+**request**: 
+```
+    todo_request
+```
+
+**response**: generic success/failure response.
 
 # http urls
 

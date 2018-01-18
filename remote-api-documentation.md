@@ -954,7 +954,7 @@ retrieves preamp and replaygain settings
 }
 ```
 
-### update_gain_settings (0.36.0+)
+### set_gain_settings (0.36.0+)
 
 **request**: 
 ```

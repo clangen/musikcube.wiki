@@ -949,7 +949,7 @@ retrieves preamp and replaygain settings
     "id": "<request_id>",
     "options": {
         "replaygain_mode": "<disabled | album | track>",
-        "preamp_gain": <float32 -20.0..20.0>
+        "preamp_gain": <float32 -20.0 to 20.0>
     }
 }
 ```
@@ -964,7 +964,7 @@ retrieves preamp and replaygain settings
     "id": "<unique_id>",
     "options": {
         "replaygain_mode": "<disabled | album | track>",
-        "preamp_gain": <float32 -20.0..20.0>
+        "preamp_gain": <float32 -20.0 to 20.0>
     }
 }
 ```

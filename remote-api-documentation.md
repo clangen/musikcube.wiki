@@ -977,12 +977,24 @@ returns the currently selected transport type ("gapless" or "crossfade")
 
 **request**: 
 ```
-    todo_request
+{
+    "name": "get_transport_type",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": { /* none */ }
+}
 ```
 
 **response**: 
 ```
-    todo_response
+{
+    "name": "get_transport_type",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "type": "<gapless| crossfade>"
+    }
+}
 ```
 
 ### set_transport_type (0.36.0+)
@@ -991,7 +1003,14 @@ updates the currently selected transport type ("gapless" or "crossfade")
 
 **request**: 
 ```
-    todo_request
+{
+    "name": "set_transport_type",
+    "type": "request",
+    "id": "<unique_id>",
+    "options": {
+        "type": "<gapless| crossfade>"
+    }
+}
 ```
 
 **response**: generic success/failure response.

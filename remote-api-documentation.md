@@ -34,6 +34,7 @@ messages sent between the websocket client and server are simple `json` structs 
 { 
     "name": "<name_of_message>",
     "id": "<unique_message_id>",
+    "device_id": "<unique_device_id>", /* request/broadcast only */
     "type": "<request | response | broadcast>",
     "options" {
         /* map of arguments */
@@ -42,6 +43,8 @@ messages sent between the websocket client and server are simple `json` structs 
 ```
 
 note that there are three types of messages: `requests`, `responses` and `broadcasts`. if one end of the connection sends a `request`, the other side of the server must send a `response` with the originating message's request `name` and `id`. `broadcast` messages are fire-and-forget and should not be responded to.
+
+the `device_id` property is currently optional, but highly recommended for all `request` and `broadcast` messages originating from a client. when present, the server can cache context-sensitive data on behalf of the client, including snapshots of the play queue and other information. if your device doesn't have a unique id, that's fine! just generate a guid and use that.
 
 the rest of the message structure should be straight forward. 
 
@@ -58,6 +61,7 @@ immediately after connecting to the websocket server, the client must send an `a
     "name": "authenticate",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "password": "<password>"
     }
@@ -71,6 +75,7 @@ upon successful authentication the server will respond as follows:
     "name": "authenticate",
     "type": "response",
     "id": "<original_request_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "authenticated": true
     }
@@ -203,8 +208,8 @@ none!
 
 ```
 {
-   "name": "<name_from_request>",
-     "type: "response",
+    "name": "<name_from_request>",
+    "type: "response",
     "id": "<id_from_request>",
     "options" {
         "success": <true | false>
@@ -221,6 +226,7 @@ returns a playback overview, suitable for updating transport controls on the cli
     "name": "get_playback_overview",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": { }
 }
 ```
@@ -246,6 +252,7 @@ remote controlling playback is easy. most messages follow the same basic request
     "name": "<pause_or_resume | stop | previous | next | toggle_shuffle | toggle_repeat | toggle_mute>",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": { }
 }
 ```
@@ -263,6 +270,7 @@ set the playback volume to the specified value
     "name": "set_volume",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": { 
         "volume": <0.0 to 1.0>
     }
@@ -279,6 +287,7 @@ set the volume relative to the current volume
     "name": "set_volume",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": { 
         "relative":" <up | down | -1.0 to 1.0>"
     }
@@ -298,6 +307,7 @@ seek to an absolute position in the current track
     "name": "seek_to",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "position": 10.0 /* in seconds */
     }
@@ -315,6 +325,7 @@ seek to a position relative to the current position (i.e. fast-forward or rewind
     "name": "seek_relative",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "position": 10.0 /* in seconds. can be negative for rewind */
     }
@@ -331,6 +342,7 @@ play the track at the specified index in the current play queue
     "name": "play_at_index",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "index": <int32>
     }
@@ -347,6 +359,7 @@ replace the current play queue with all tracks (filtered by optional keywords), 
     "name": "play_all_tracks",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "index": <int32>, /* optional */
         "filter": "<filter>" /* optional */
@@ -364,6 +377,7 @@ replaces the current play queue with the specified array of tracks, and starts p
     "name": "play_tracks",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "ids": [ /* array of int64 ids */],
         "index": <int32> /* optional */
@@ -381,6 +395,7 @@ play all tracks for the specified category (e.g. all tracks by artist "foo" or a
     "name": "play_tracks_by_category",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "category": "<album | artist | album_artist | genre | playlist>",
         "id": <int64>, /* id for the selected category */
@@ -399,6 +414,7 @@ query all tracks, optionally filtered by a string with an offset and a limit.
     "name": "query_tracks",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "filter": "<filter string>", /* optional */
         "count_only": <true | false>, /* optional; default false */
@@ -451,6 +467,7 @@ get metadata for all tracks with the specified external_ids
     "name": "query_tracks_by_external_ids",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "external_ids": [<external_ids>]
     }
@@ -484,6 +501,7 @@ query all tracks for the specified category (e.g. all tracks by artist "foo" or 
     "name": "query_tracks_by_category",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "category": "<album | artist | album_artist | genre | playlist>"
         "id": <int64>, /* id for the selected category */
@@ -523,6 +541,7 @@ query all tracks for the specified category (e.g. all tracks by artist "foo" or 
     "name": "query_tracks_by_category",
     "type": "response",
     "id": "<request_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "count": <integer>,
         "limit": <request_limit>,
@@ -548,6 +567,7 @@ used to retrieve a list of all metadata categories that may be used for subseque
     "name": "list_categories",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": { /* none */ }
 }
 ```
@@ -578,6 +598,7 @@ retrieve a list of albums/artists/tracks/genres/playlists
     "name": "query_category",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "category": "<album | artist | album_artist | genre | playlist>",
         "filter": "<filter string>", /* optional */
@@ -617,6 +638,7 @@ very similar to `query_category`, but returns `album` resources with additional 
     "name": "query_albums",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "category": "<artist | album_artist | genre>", /* optional */
         "category_id", <int64>, /* optional */
@@ -640,15 +662,19 @@ very similar to `query_category`, but returns `album` resources with additional 
 
 ### query_play_queue_tracks
 
-query tracks from the current play queue. 
+query tracks from the current play queue.
+
+the caller can request "live" data (what's currently in the play queue), or "snapshot" data, which was a snapshot of the play queue at some point in the past. snapshots can be taken using the `snapshot_play_queue` message.
 
 ```
 {
     "name": "query_play_queue_tracks",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "count_only": <true | false>, /* optional; default false */
+        "type": "<live | snapshot>", /* optional; default "live" */
         "limit": <integer>, /* optional */
         "offset": <integer> /* optional */
     }
@@ -694,6 +720,7 @@ query tracks from the current play queue.
     "name": "rename_playlist",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "playlist_id": <int64>, 
         "playlist_name": "<new_playlist_name>"
@@ -710,6 +737,7 @@ query tracks from the current play queue.
     "name": "delete_playlist",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "playlist_id": <int64>
     }
@@ -729,6 +757,7 @@ playlists can be saved with either an list of track `external_ids`, or by using 
     "name": "save_playlist",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "playlist_id": <int64>, /* optional. if specified, overrides this 
                                 playlist. otherwise, a new playlist will be 
@@ -746,6 +775,7 @@ playlists can be saved with either an list of track `external_ids`, or by using 
     "name": "save_playlist",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "playlist_id": <int64>, /* optional. if specified, overrides this 
                                 playlist. otherwise, a new playlist will be 
@@ -783,6 +813,7 @@ this query is used to add one or more tracks to the specified playlist, at the o
     "name": "append_to_playlist",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "playlist_id": <int64>,
         "offset": <integer>, /* optional */
@@ -798,6 +829,7 @@ this query is used to add one or more tracks to the specified playlist, at the o
     "name": "append_to_playlist",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "playlist_id": <int64>,
         "offset": "<integer>", /* optional */
@@ -826,6 +858,7 @@ this complexity exists because it's completely possible (and actually quite comm
     "name": "remove_tracks_from_playlist",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "playlist_id": <int64>
         "external_ids": [ <list_of_external_ids> ],
@@ -857,6 +890,7 @@ used to remotely start a rescan of the user's metadata. the caller may choose be
     "name": "run_indexer",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": { 
         "type": "<reindex | rebuild>"
     }
@@ -875,6 +909,7 @@ returns a list of available output drivers and their respective devices. the res
     "name": "list_output_drivers",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": { /* none */ }
 }
 ```
@@ -918,6 +953,7 @@ used to set the playback system's default driver and device. this call will auto
     "name": "set_default_output_driver",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "driver_name": "<string>",
         "device_id": "<string>" /* optional. */
@@ -937,6 +973,7 @@ retrieves preamp and replaygain settings
     "name": "get_gain_settings",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": { /* none */ }
 }
 ```
@@ -962,6 +999,7 @@ retrieves preamp and replaygain settings
     "name": "update_gain_settings",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "replaygain_mode": "<disabled | album | track>",
         "preamp_gain": <float32 -20.0 to 20.0>
@@ -981,6 +1019,7 @@ returns the currently selected transport type ("gapless" or "crossfade")
     "name": "get_transport_type",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": { /* none */ }
 }
 ```
@@ -1007,9 +1046,46 @@ updates the currently selected transport type ("gapless" or "crossfade")
     "name": "set_transport_type",
     "type": "request",
     "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
     "options": {
         "type": "<gapless| crossfade>"
     }
+}
+```
+
+**response**: generic success/failure response.
+
+### snapshot_play_queue (0.36.0+)
+
+takes a snapshot of the current play queue, and associates it with the specified `device_id`. callers may then call `query_play_queue_tracks` and specify `"snapshot"` in the `type` field to query this data. 
+
+snapshots are considered stale if not accessed for 6 hours, and will be automatically purged by the server.
+
+**request**: 
+```
+{
+    "name": "snapshot_play_queue",
+    "type": "request",
+    "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
+    "options": { /* none */ }
+}
+```
+
+**response**: generic success/failure response.
+
+### invalidate_play_queue_snapshot (0.36.0+)
+
+as described in the `snapshot_play_queue` documentation, snapshots not accessed for 6 hours are considered invalid and purged automatically. however, a well-behaved client can send an `invalidate_play_queue_snapshot` message as soon as it knows the snapshot is invalid, and the associated resources will be freed immediately.
+
+**request**: 
+```
+{
+    "name": "invalidate_play_queue_snapshot",
+    "type": "request",
+    "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
+    "options": { /* none */ }
 }
 ```
 

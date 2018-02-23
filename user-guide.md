@@ -77,6 +77,7 @@ in the `library` view:
     - `M-UP` (`^UP` on macos) move the selected track up
     - `M-DOWN` (`^DOWN` on macos) move the selected track down
     - `DEL` (`BACKSPACE` on macos) in the tracks pane: delete the selected track
+- `d` browse by directory
 - `x` jump to playing artist/album/genre in browse view
 - `M-ENTER` show a context menu for the currently selected item (album, artist, genre, track)
 - `SPACE` pause/resume

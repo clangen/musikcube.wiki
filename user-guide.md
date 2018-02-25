@@ -96,15 +96,20 @@ in the `play queue` view:
 - `M-DOWN` (`^DOWN` on macos) move the selected track down
 - `DEL` (`BACKSPACE` on macos) delete the selected track
 
+windows-specific keys:
+
+- `^+` increase font size
+- `^-` decrease font size
+
 # system-wide hotkeys
 
 if you're a windows user there are a few system-wide hotkeys available to you. they can be used at any time, as long as `musikcube` is running, regardless of which application is in the foreground:
 
-- `RCTRL + RALT + F1`: toggle pause/play
-- `RCTRL + RALT + F2`: stop playback and free resources
-- `RCTRL + RALT + j`: previous track
-- `RCTRL + RALT + l`: next track
-- `RCTRL + RALT + i`: volume up
-- `RCTRL + RALT + k`: volume down
-- `RCTRL + RALT + m`: toggle mute
-- `RCTRL + RALT + F8`: toggle shuffle
+- `RCTRL + RALT + F1` toggle pause/play
+- `RCTRL + RALT + F2` stop playback and free resources
+- `RCTRL + RALT + j` previous track
+- `RCTRL + RALT + l` next track
+- `RCTRL + RALT + i` volume up
+- `RCTRL + RALT + k` volume down
+- `RCTRL + RALT + m` toggle mute
+- `RCTRL + RALT + F8` toggle shuffle

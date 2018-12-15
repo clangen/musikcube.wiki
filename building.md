@@ -12,7 +12,7 @@ this document describes to how compile musikcube on all supported platforms
 
 you'll need [homebrew](http://brew.sh/) to install the required dependencies. 
 
-- `brew install cmake boost libogg libvorbis flac faad2 libmicrohttpd lame libev`
+- `brew install cmake boost openssl libogg libvorbis flac faad2 libmicrohttpd lame libev`
 - `git clone https://github.com/clangen/musikcube.git --recursive`
 - `cd musikcube`
 - `cmake .`

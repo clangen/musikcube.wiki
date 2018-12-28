@@ -883,7 +883,7 @@ this complexity exists because it's completely possible (and actually quite comm
 }
 ```
 
-### run_indexer (0.36.0+)
+### run_indexer
 
 used to remotely start a rescan of the user's metadata. the caller may choose between `reindex` (which will only scan files that have been updated since the last scan), or `rebuild`, which will rescan all files regardless of update time.
 
@@ -902,7 +902,7 @@ used to remotely start a rescan of the user's metadata. the caller may choose be
 
 **response**: generic success/failure response.
 
-### list_output_drivers (0.36.0+)
+### list_output_drivers
 
 returns a list of available output drivers and their respective devices. the response also includes the currently selected driver and device.
 
@@ -946,7 +946,7 @@ returns a list of available output drivers and their respective devices. the res
 }
 ```
 
-### set_default_output_driver (0.36.0+)
+### set_default_output_driver
 
 used to set the playback system's default driver and device. this call will automatically re-route playback to the newly specified device, immediately.
 
@@ -966,7 +966,7 @@ used to set the playback system's default driver and device. this call will auto
 
 **response**: generic success/failure response.
 
-### get_gain_settings (0.36.0+)
+### get_gain_settings
 
 retrieves preamp and replaygain settings
 
@@ -994,7 +994,7 @@ retrieves preamp and replaygain settings
 }
 ```
 
-### set_gain_settings (0.36.0+)
+### set_gain_settings
 
 **request**: 
 ```
@@ -1012,7 +1012,7 @@ retrieves preamp and replaygain settings
 
 **response**: generic success/failure response.
 
-### get_transport_type (0.36.0+)
+### get_transport_type
 
 returns the currently selected transport type ("gapless" or "crossfade")
 
@@ -1039,7 +1039,7 @@ returns the currently selected transport type ("gapless" or "crossfade")
 }
 ```
 
-### set_transport_type (0.36.0+)
+### set_transport_type
 
 updates the currently selected transport type ("gapless" or "crossfade")
 
@@ -1058,7 +1058,7 @@ updates the currently selected transport type ("gapless" or "crossfade")
 
 **response**: generic success/failure response.
 
-### snapshot_play_queue (0.36.0+)
+### snapshot_play_queue
 
 takes a snapshot of the current play queue, and associates it with the specified `device_id`. callers may then call `query_play_queue_tracks` and specify `"snapshot"` in the `type` field to query this data. 
 
@@ -1077,7 +1077,7 @@ snapshots are considered stale if not accessed for 6 hours, and will be automati
 
 **response**: generic success/failure response.
 
-### invalidate_play_queue_snapshot (0.36.0+)
+### invalidate_play_queue_snapshot
 
 as described in the `snapshot_play_queue` documentation, snapshots not accessed for 6 hours are considered invalid and purged automatically. however, a well-behaved client can send an `invalidate_play_queue_snapshot` message as soon as it knows the snapshot is invalid, and the associated resources will be freed immediately.
 
@@ -1094,7 +1094,7 @@ as described in the `snapshot_play_queue` documentation, snapshots not accessed 
 
 **response**: generic success/failure response.
 
-### play_snapshot_tracks (0.36.0+)
+### play_snapshot_tracks
 
 replaces the play queue with the snapshot for the specified `device_id`, and starts playback at the specified index and time.
 

@@ -1114,6 +1114,79 @@ replaces the play queue with the snapshot for the specified `device_id`, and sta
 
 **response**: generic success/failure response.
 
+### get_equalizer_settings (0.60.0+)
+
+returns current equalizer settings
+
+**request**: 
+```
+{
+    "name": "get_equalizer_settings",
+    "type": "request",
+    "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
+    "options": { }
+}
+```
+
+**response**:
+
+**note**: band values range between -20.0 and 20.0 dB. the number of bands and their associated frequencies are not defined in the api layer, and are determined by the server.
+
+```
+{
+    "name": "get_equalizer_settings",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "enabled": <true|false>,
+        "bands": [
+            {"<freq_hz>": <double>},
+            ...
+        ]
+    }
+}
+```
+
+### set_equalizer_settings (0.60.0+)
+
+updates equalizer settings on the server.
+
+**note**: band values range between -20.0 and 20.0 dB. the number of bands and their associated frequencies are not defined in the api layer, and are determined by the server; you should always call `get_equalizer_settings` first to build the frequency table on the client.
+
+**request**: 
+```
+{
+    "name": "set_equalizer_settings",
+    "type": "request",
+    "id": "<unique_id>",
+    "device_id": "<unique_device_id>",
+    "options": {
+        "enabled": <true|false>, /* optional */
+        "bands": [ <double>, ... ] /* optional */
+    }
+}
+```
+
+**response**:
+
+**response**: generic success/failure response.
+
+```
+{
+    "name": "get_transport_type",
+    "type": "response",
+    "id": "<request_id>",
+    "options": {
+        "enabled": <true|false>,
+        "bands": [
+            {"<freq_hz>": <double>},
+            ...
+        ]
+    }
+}
+```
+
 # http urls
 
 ## audio data

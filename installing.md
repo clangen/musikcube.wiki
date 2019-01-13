@@ -23,10 +23,24 @@ detailed instructions for setting up a raspberry pi [can be found here](https://
 # linux
 
 ## ubuntu
-todo
+head over to the [releases page](https://github.com/clangen/musikcube/releases) and grab the `.deb` for your version of ubuntu.
+
+* `sudo dpkg -i musikcube_x.y.z_ubuntu_xxx_amd64.deb` 
+* `sudo apt-get -f`
+* `/usr/bin/musikcube`
 
 ## fedora
-todo
+to begin, get the `.rpm` for your version of fedora from the [releases page](https://github.com/clangen/musikcube/releases).
+
+musikcube uses `lame` and `ffmpeg`, both of which do not exist in the main fedora package repositories.
+
+first, enable the `rpmfusion` repos:
+
+* `sudo dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm`
+
+now, install the rpm:
+
+* todo
 
 ## arch
 the community maintains an `aur` package, [here](https://aur.archlinux.org/packages/musikcube/). you can install it via whichever tool you prefer. for example, if you use `yaourt`:

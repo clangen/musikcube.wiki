@@ -40,7 +40,7 @@ first, enable the `rpmfusion` repos:
 
 now, install the rpm:
 
-* todo
+* `sudo dnf install musikcube-x.y.z.fcxx.x86_64.rpm`
 
 ## arch
 the community maintains an `aur` package, [here](https://aur.archlinux.org/packages/musikcube/). you can install it via whichever tool you prefer. for example, if you use `yaourt`:

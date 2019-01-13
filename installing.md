@@ -47,7 +47,7 @@ you have have the musikcube daemon (`musikcubed`) start automatically when your 
 WantedBy=network-online.target
 
 [Unit]
-Description=MusikCube Audio Streaming Server
+Description=musikcube Audio Streaming Server
 Before=multi-user.target
 Before=graphical.target
 Before=shutdown.target

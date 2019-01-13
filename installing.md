@@ -17,12 +17,10 @@ installing musikcube via [homebrew](https://brew.sh/) is the recommended approac
 
 there are also pre-compiled binaries on the [releases page](https://github.com/clangen/musikcube/releases), but they will only work for some versions of macos, and don't support as many file formats because they are distributed without the [ffmpeg](https://www.ffmpeg.org/) decoder plugin.
 
-
 # raspberry pi
 detailed instructions for setting up a raspberry pi [can be found here](https://github.com/clangen/musikcube/wiki/raspberry-pi).
 
 # linux
-todo
 
 ## ubuntu
 todo
@@ -31,7 +29,8 @@ todo
 todo
 
 ## arch
-todo
+the community maintains an `aur` package, [here](https://aur.archlinux.org/packages/musikcube/). you can install it via whichever tool you prefer. for example, if you use `yaourt`:
+* `yaourt -S musikcube`
 
 ## systemd
 you have have the musikcube daemon (`musikcubed`) start automatically when your system boots. these instructions, originally provided by [simolev](https://github.com/simolev) [here](https://github.com/clangen/musikcube/issues/222), show you how to accomplish this with `systemd`. 

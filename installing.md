@@ -34,7 +34,48 @@ todo
 todo
 
 ## systemd
-todo
+you have have the musikcube daemon (`musikcubed`) start automatically when your system boots. these instructions, originally provided by [simolev](https://github.com/simolev) [here](https://github.com/clangen/musikcube/issues/222), show you how to accomplish this with `systemd`. 
+
+### create the service
+1. `sudo touch /etc/systemd/system/musikcube.service`
+2. `sudo systemctl edit --full musikcube.service`
+
+### update the service definition
+
+**note**: (replace `<user>` with your username):
+```
+[Install]
+WantedBy=network-online.target
+
+[Unit]
+Description=MusikCube Audio Streaming Server
+Before=multi-user.target
+Before=graphical.target
+Before=shutdown.target
+After=local-fs.target
+After=remote-fs.target
+After=network-online.target
+After=nss-lookup.target
+Wants=network-online.target
+Conflicts=shutdown.target
+
+[Service]
+Type=forking
+User=<user>
+ExecStart=/usr/bin/musikcubed --start
+ExecStop=/usr/bin/musikcubed --stop
+```
+
+### enable the service
+`systemctl enable musikcube`
 
 # freebsd
-todo
+if you haven't already installed/updates ports:
+
+1. `portsnap fetch`
+2. `portsnap extract`
+
+now install:
+
+1. `cd /usr/ports/multimedia/musikcube`
+2. `make install`

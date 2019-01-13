@@ -25,9 +25,9 @@ detailed instructions for setting up a raspberry pi [can be found here](https://
 ## ubuntu
 head over to the [releases page](https://github.com/clangen/musikcube/releases) and grab the `.deb` for your version of ubuntu.
 
-* `sudo dpkg -i musikcube_x.y.z_ubuntu_xxx_amd64.deb` 
-* `sudo apt-get install -f`
-* `/usr/bin/musikcube`
+1. `sudo dpkg -i musikcube_x.y.z_ubuntu_xxx_amd64.deb` 
+2. `sudo apt-get install -f`
+3. `/usr/bin/musikcube`
 
 ## fedora
 to begin, get the `.rpm` for your version of fedora from the [releases page](https://github.com/clangen/musikcube/releases).

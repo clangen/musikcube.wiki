@@ -47,7 +47,7 @@ the community maintains an `aur` package, [here](https://aur.archlinux.org/packa
 * `yaourt -S musikcube`
 
 ## systemd
-you have have the musikcube daemon (`musikcubed`) start automatically when your system boots. these instructions, originally provided by [simolev](https://github.com/simolev) [here](https://github.com/clangen/musikcube/issues/222), show you how to accomplish this with `systemd`. 
+you can have the musikcube daemon (`musikcubed`) start automatically when your system boots. these instructions, originally provided by [simolev](https://github.com/simolev) [here](https://github.com/clangen/musikcube/issues/222), show you how to accomplish this with `systemd`. 
 
 ### create the service
 1. `sudo touch /etc/systemd/system/musikcube.service`

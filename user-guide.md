@@ -57,8 +57,9 @@ playback:
 - `.` toggle repeat mode (off/track/list)
 - `,` (un)shuffle play queue
 - `v` show / hide visualizer
-- `^P` pause/resume (globally)
-- `^X` stop (unload streams, free resources)
+- `^e` configure equalizer
+- `^p` pause/resume (globally)
+- `^x` stop (unload streams, free resources)
 
 in the `library` view: 
 

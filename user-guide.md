@@ -78,6 +78,7 @@ in the `library` view:
     - `M-r` rename the selected playlist
     - `M-UP` (`^UP` on macos) move the selected track up
     - `M-DOWN` (`^DOWN` on macos) move the selected track down
+      - On macOS you may need to disable mission control's keyboard shorcuts in System Preferences > Mission Control > Keyboard and Mouse Shortcuts for `^UP` and `^DOWN` to work
     - `DEL` (`BACKSPACE` on macos) in the tracks pane: delete the selected track
 - `d` browse by directory
 - `x` jump to playing artist/album/genre in browse view

@@ -38,6 +38,8 @@ you'll need [homebrew](http://brew.sh/) to install the required dependencies.
     - `portsnap extract` (if first time using ports)
     - `cd /usr/ports/audio/lame`
     - `make reinstall`
+  - **openbsd**
+    - `pkg_add git cmake ffmpeg boost sndio libev libmicrohttpd taglib`
 - `git clone https://github.com/clangen/musikcube.git --recursive`
 - `cd musikcube`
 - `cmake -G "Unix Makefiles" .`

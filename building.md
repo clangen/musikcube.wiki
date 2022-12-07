@@ -5,7 +5,6 @@ this document describes to how compile musikcube on all supported platforms
 
 - grab the [Visual Studio 2019 Community Edition](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) and install the c++ compiler; you can select 32-bit, 64-bit, or both.
 - clone the musikcube sources: `git clone https://github.com/clangen/musikcube.git --recursive`
-solution will reference it via relative path. if you want to use both 32-bit and 64-bit versions, ensure they are installed to the same directory.
 - open `musikcube.sln` and build/run. 
 
 ## mac

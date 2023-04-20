@@ -11,9 +11,7 @@ pre-compiled binaries are available for many major platforms, and can be [downlo
 # macos
 installing musikcube via [homebrew](https://brew.sh/) is the recommended approach:
 
-1. `brew tap clangen/musikcube`
-2. `brew install musikcube`
-3. `musikcube`
+1. `brew install musikcube`
 
 there are also pre-compiled binaries on the [releases page](https://github.com/clangen/musikcube/releases), but they will only work for some versions of macos, and don't support as many file formats because they are distributed without the [ffmpeg](https://www.ffmpeg.org/) decoder plugin.
 

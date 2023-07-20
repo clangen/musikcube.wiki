@@ -88,7 +88,7 @@ server {
 }
 ```
 
-# restart the nginx
+# restart nginx
 
 * `sudo ln -s /etc/nginx/sites-available/musikcube /etc/nginx/sites-enabled/`
 * `sudo /etc/init.d/nginx restart`

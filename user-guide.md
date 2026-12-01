@@ -22,7 +22,7 @@ the hotkeys listed below can generally be used at any time; however, if an input
 
 # changing shortcuts
 
-most keyboard shortcuts can be changed by editing `~/.musikcube/hotkeys.json` (`~/AppData/Roaming/musikcube` on windows) and restarting the app. a hotkey tester is provided in the settings screen to help you identify valid shortcuts.
+To change keyboard shortcuts, edit `hotkeys.json` and restart musikcube. On Linux and macOS the default path is `~/.config/musikcube/hotkeys.json`. If you set `XDG_CONFIG_HOME`, use `$XDG_CONFIG_HOME/musikcube/hotkeys.json`. On Windows, use `%APPDATA%\musikcube\hotkeys.json`. The hotkey tester in Settings helps you identify valid shortcuts.
 
 ![hotkey tester demo](https://raw.githubusercontent.com/clangen/clangen-projects-static/b8c6c7c943529ebe2f44c686c96cc5436d7eb0aa/musikcube/gifs/musikbox_hotkey_tester.gif)
 

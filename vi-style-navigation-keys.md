@@ -15,7 +15,7 @@ note that all hotkeys are the same as default, except:
 
 # hotkeys.json
 
-to use this config, you'll need to update your `hotkeys.json` with the configuration that follows. `hotkeys.json` can be found in `~/.musikcube` on macOS and Linux, and `C:\Users\username\AppData\Roaming\musikcube` on Windows.
+To use these bindings, edit your `hotkeys.json` and restart musikcube. See [Changing shortcuts](https://github.com/clangen/musikcube/wiki/user-guide#changing-shortcuts) for the path on your platform.
 
 **note**: make sure to close musikcube before editing this file!
 

@@ -27,18 +27,17 @@ head over to the [releases page](https://github.com/clangen/musikcube/releases) 
 2. `sudo apt-get install -f`
 3. `/usr/bin/musikcube`
 
-## fedora
-to begin, get the `.rpm` for your version of fedora from the [releases page](https://github.com/clangen/musikcube/releases).
+## Fedora
 
-musikcube uses `lame` and `ffmpeg`, both of which do not exist in the main fedora package repositories.
+On a 64-bit Intel or AMD system, download the asset ending in `_linux_x86_64.rpm` from the [musikcube releases page](https://github.com/clangen/musikcube/releases/latest). The same filename is used across Fedora versions.
 
-first, enable the `rpmfusion` repos:
+From the directory where you saved the RPM, install it with DNF. For example, for musikcube 3.0.5 run:
 
-* `sudo dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm`
+```sh
+sudo dnf install ./musikcube_3.0.5_linux_x86_64.rpm
+```
 
-now, install the rpm:
-
-* `sudo dnf install musikcube-x.y.z.fcxx.x86_64.rpm`
+For another release, substitute the filename you downloaded. If DNF reports missing multimedia dependencies, enable [RPM Fusion for Fedora](https://rpmfusion.org/Configuration) and retry the install command.
 
 ## arch
 the community maintains an `aur` package, [here](https://aur.archlinux.org/packages/musikcube/). you can install it via whichever tool you prefer. for example, if you use `yaourt`:

@@ -31,7 +31,17 @@ you'll need [homebrew](http://brew.sh/) to install the required dependencies.
     - **artful**: `sudo apt-get install build-essential clang cmake libogg-dev libvorbis-dev libavutil-dev libavformat-dev libswresample-dev libncursesw5-dev libasound2-dev libpulse-dev pulseaudio libmicrohttpd-dev libmp3lame-dev libcurl4-openssl-dev libev-dev libssl-dev libopenmpt-dev`
     - **zesty**: `sudo apt-get install build-essential clang cmake libogg-dev libvorbis-dev libavutil-dev libavformat-dev libswresample-dev libncursesw5-dev libasound2-dev libpulse-dev pulseaudio libmicrohttpd-dev libmp3lame-dev libcurl4-openssl-dev libev-dev libssl-dev libopenmpt-dev`
   - **opensuse**: `sudo zypper install libcurl-devel libmicrohttpd-devel cmake ncurses5-devel libogg-devel libvorbis-devel ffmpeg-3-libavcodec-devel ffmpeg-3-libswresample-devel ffmpeg-3-libavformat-devel ffmpeg-3-libavutil-devel libmp3lame-devel pulseaudio libpulse-devel alsa-devel zlib-devel libressl-devel libev-devel libtag-devel libopenmpt-devel`
-  - **fedora**: `sudo dnf install gcc-c++ make cmake libogg-devel libvorbis-devel ffmpeg-devel ncurses-devel zlib-devel alsa-lib-devel pulseaudio-libs-devel libcurl-devel libmicrohttpd-devel lame-devel libev-devel taglib-devel openssl-devel libopenmpt-devel`
+  - **Fedora (default repositories)**
+
+    ```sh
+    sudo dnf install git gcc-c++ make cmake pkgconf-pkg-config libogg-devel libvorbis-devel \
+      ffmpeg-free-devel ncurses-devel zlib-devel alsa-lib-devel pulseaudio-libs-devel \
+      libcurl-devel libmicrohttpd-devel lame-devel libev-devel taglib-devel \
+      openssl-devel libopenmpt-devel
+    ```
+
+    Fedora provides [`ffmpeg-free-devel`](https://packages.fedoraproject.org/pkgs/ffmpeg/ffmpeg-free-devel/) in its own repositories. RPM Fusion is optional. A recursive Git checkout includes the Asio headers. If CMake cannot find `asio.hpp`, run `git submodule update --init --recursive` from the checkout root before configuring again.
+
   - **arch**: `sudo pacman -S libogg libvorbis libmicrohttpd ffmpeg lame cmake ncurses pulseaudio libpulse alsa-lib curl libev taglib libopenmpt pkg-config`
   - **freebsd**
     - `pkg install ncurses curl libvorbis libogg libmicrohttpd ffmpeg alsa-lib cmake sndio libev taglib libopenmpt bash pkgconf`

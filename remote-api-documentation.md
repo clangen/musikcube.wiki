@@ -603,7 +603,7 @@ retrieve a list of albums/artists/tracks/genres/playlists
     "id": "<unique_id>",
     "device_id": "<unique_device_id>",
     "options": {
-        "category": "<album | artist | album_artist | genre | playlist>",
+        "category": "<album | artist | album_artist | genre | playlists>",
         "filter": "<filter string>", /* optional */
         "predicates": [ /* optional */
             {
@@ -623,7 +623,7 @@ retrieve a list of albums/artists/tracks/genres/playlists
     "type": "response",
     "id": "<request_id>",
     "options": {
-        "category": "<album | artist | album_artist | genre | playlist>"
+        "category": "<album | artist | album_artist | genre | playlists>",
         "data": [ /* array of category value resources */ ]
     }
 }
